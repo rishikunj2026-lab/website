@@ -16,6 +16,7 @@ import {
   Target,
   Eye,
   Heart,
+  GraduationCap,
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Header } from "@/components/layout/Header";
@@ -102,36 +103,77 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   </Link>
                 </div>
 
-                {/* 4-Pillar Mini Strip */}
-                <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x sm:divide-amber-200/80 max-w-xl">
+                {/* 4 Official Rishikunj Pillars */}
+                <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
                     {
-                      icon: HeartHandshake,
-                      label: lang === "hi" ? "सेवा" : "Service",
+                      num: "1",
+                      icon: GraduationCap,
+                      title: lang === "hi" ? "शिक्षा" : "Education",
+                      sub:
+                        lang === "hi"
+                          ? "शिक्षित समाज, सशक्त राष्ट्र"
+                          : "Educated Society, Strong Nation",
+                      ring: "border-rose-200/80 bg-rose-50/75",
+                      badge: "bg-rose-600 text-white",
+                      titleColor: "text-rose-700",
                     },
                     {
+                      num: "2",
+                      icon: ShieldCheck,
+                      title: lang === "hi" ? "सुरक्षा" : "Protection",
+                      sub:
+                        lang === "hi"
+                          ? "सुरक्षित जीवन, सुखी समाज"
+                          : "Safe Life, Happy Society",
+                      ring: "border-sky-200/80 bg-sky-50/75",
+                      badge: "bg-[#142C4C] text-white",
+                      titleColor: "text-[#142C4C]",
+                    },
+                    {
+                      num: "3",
                       icon: Sprout,
-                      label: lang === "hi" ? "पर्यावरण संरक्षण" : "Environment",
+                      title:
+                        lang === "hi" ? "पर्यावरण संरक्षण" : "Environment",
+                      sub:
+                        lang === "hi"
+                          ? "हरियाली बढ़ाएं, जीवन बचाएं"
+                          : "Grow Greenery, Save Lives",
+                      ring: "border-emerald-200/80 bg-emerald-50/75",
+                      badge: "bg-emerald-700 text-white",
+                      titleColor: "text-emerald-800",
                     },
                     {
-                      icon: Users,
-                      label: lang === "hi" ? "सामाजिक उत्थान" : "Upliftment",
-                    },
-                    {
+                      num: "4",
                       icon: Heart,
-                      label: lang === "hi" ? "जीव दया" : "Animal Care",
+                      title: lang === "hi" ? "गौ सेवा" : "Gau Seva",
+                      sub:
+                        lang === "hi"
+                          ? "गौ रक्षा, संस्कृति रक्षा हमारा संकल्प"
+                          : "Cow & Culture Protection",
+                      ring: "border-amber-200/90 bg-amber-50/80",
+                      badge: "bg-[#E98A08] text-white",
+                      titleColor: "text-amber-800",
                     },
-                  ].map(({ icon: Icon, label }, idx) => (
+                  ].map(({ num, icon: Icon, title, sub, ring, badge, titleColor }) => (
                     <div
-                      key={idx}
-                      className="flex flex-col items-center text-center px-2"
+                      key={num}
+                      className={`relative rounded-2xl border p-3 shadow-2xs backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5 ${ring}`}
                     >
-                      <div className="w-10 h-10 rounded-full bg-amber-100/80 border border-amber-200/80 text-[#0f294a] flex items-center justify-center mb-1.5">
-                        <Icon className="w-4 h-4 text-amber-700" />
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span
+                          className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center ${badge}`}
+                        >
+                          {num}
+                        </span>
+                        <Icon className={`w-4 h-4 ${titleColor}`} />
                       </div>
-                      <span className="text-xs font-semibold text-slate-700">
-                        {label}
-                      </span>
+                      <div className={`text-xs sm:text-sm font-extrabold leading-tight ${titleColor}`}>
+                        {title}
+                      </div>
+                      <p className="text-[11px] text-slate-700 leading-snug mt-1">
+                        {sub}
+                      </p>
                     </div>
                   ))}
                 </div>
