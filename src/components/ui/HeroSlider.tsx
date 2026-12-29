@@ -2,15 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Pause,
-  Play,
-  Maximize2,
-  X,
-  Users,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Users } from "lucide-react";
 import type { SupportedLanguage } from "@/lib/config";
 
 interface SlideItem {
@@ -63,7 +55,7 @@ export function HeroSlider({
   location: string;
 }) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const next = useCallback(() => {
@@ -75,10 +67,10 @@ export function HeroSlider({
   }, []);
 
   useEffect(() => {
-    if (paused || lightboxOpen) return;
-    const timer = setInterval(next, 5000);
+    if (hovered || lightboxOpen) return;
+    const timer = setInterval(next, 4000);
     return () => clearInterval(timer);
-  }, [paused, lightboxOpen, next]);
+  }, [hovered, lightboxOpen, next]);
 
   const current = HERO_SLIDES[active];
   const caption = lang === "hi" ? current.titleHi : current.titleEn;
@@ -86,130 +78,109 @@ export function HeroSlider({
   return (
     <>
       <div
-        className="relative rounded-3xl overflow-hidden border border-amber-200/90 shadow-2xl bg-white"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        className="group relative rounded-3xl overflow-hidden border border-amber-200/80 shadow-2xl bg-white"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
       >
-        {/* Top Progress Bar */}
-        <div className="grid grid-cols-5 gap-1 p-2 bg-[#0f294a]">
-          {HERO_SLIDES.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setActive(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              className="h-1.5 rounded-full overflow-hidden bg-white/20"
-            >
-              <span
-                className={`block h-full rounded-full transition-all duration-300 ${
+        {/* Auto-Advancing Visual Viewport */}
+        <div
+          onClick={() => setLightboxOpen(true)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") setLightboxOpen(true);
+          }}
+          aria-label={`View ${caption}`}
+          className="relative aspect-square w-full bg-[#0f294a] overflow-hidden cursor-pointer"
+        >
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === active;
+            return (
+              <div
+                key={slide.src}
+                className={`absolute inset-0 transition-all duration-700 ease-in-out ${
+                  isActive
+                    ? "opacity-100 scale-100"
+                    : "opacity-0 scale-[1.03] pointer-events-none"
+                }`}
+              >
+                {/* Ambient blurred backdrop so portrait/landscape posters fill the frame seamlessly */}
+                {slide.fit === "contain" && (
+                  <Image
+                    src={slide.src}
+                    alt=""
+                    fill
+                    aria-hidden="true"
+                    className="object-cover scale-110 blur-2xl opacity-45"
+                  />
+                )}
+                <Image
+                  src={slide.src}
+                  alt={lang === "hi" ? slide.titleHi : slide.titleEn}
+                  fill
+                  priority={idx === 0}
+                  className={
+                    slide.fit === "cover"
+                      ? "object-cover"
+                      : "object-contain p-2 drop-shadow-xl"
+                  }
+                />
+              </div>
+            );
+          })}
+
+          {/* Subtle bottom gradient for pill indicators */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/55 via-slate-950/20 to-transparent pointer-events-none"
+          />
+
+          {/* Minimal Hover-Only Arrows */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              prev();
+            }}
+            aria-label="Previous slide"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-[#0f294a] shadow-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              next();
+            }}
+            aria-label="Next slide"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-[#0f294a] shadow-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+
+          {/* Clean Floating Pill Dots */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/45 backdrop-blur-xs"
+          >
+            {HERO_SLIDES.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActive(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
                   idx === active
-                    ? "w-full bg-amber-400"
-                    : idx < active
-                    ? "w-full bg-amber-600/70"
-                    : "w-0"
+                    ? "w-6 bg-amber-400"
+                    : "w-1.5 bg-white/60 hover:bg-white"
                 }`}
               />
-            </button>
-          ))}
-        </div>
-
-        {/* Main Slide Viewport */}
-        <div className="relative aspect-[4/3] sm:aspect-square w-full bg-[#faf6ec] overflow-hidden">
-          {HERO_SLIDES.map((slide, idx) => (
-            <div
-              key={slide.src}
-              className={`absolute inset-0 transition-all duration-500 ease-out ${
-                idx === active
-                  ? "opacity-100 scale-100"
-                  : "opacity-0 scale-105 pointer-events-none"
-              }`}
-            >
-              <Image
-                src={slide.src}
-                alt={lang === "hi" ? slide.titleHi : slide.titleEn}
-                fill
-                priority={idx === 0}
-                className={
-                  slide.fit === "cover" ? "object-cover" : "object-contain p-1.5"
-                }
-              />
-            </div>
-          ))}
-
-          {/* Top-right Controls (Counter, Pause, Expand) */}
-          <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
-            <span className="px-2.5 py-1 rounded-full bg-slate-950/65 backdrop-blur-xs text-white text-[11px] font-semibold">
-              {active + 1} / {HERO_SLIDES.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-              className="p-1.5 rounded-full bg-slate-950/65 hover:bg-slate-950/85 backdrop-blur-xs text-white transition-colors"
-            >
-              {paused ? (
-                <Play className="w-3.5 h-3.5" />
-              ) : (
-                <Pause className="w-3.5 h-3.5" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              aria-label="Expand image"
-              className="p-1.5 rounded-full bg-slate-950/65 hover:bg-slate-950/85 backdrop-blur-xs text-white transition-colors"
-            >
-              <Maximize2 className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Left / Right Arrows */}
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous slide"
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#0f294a] shadow-md flex items-center justify-center transition-transform hover:scale-105"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next slide"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#0f294a] shadow-md flex items-center justify-center transition-transform hover:scale-105"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Thumbnail Strip */}
-        <div className="px-3 py-2.5 bg-slate-50 border-t border-amber-100 flex items-center gap-2 overflow-x-auto">
-          {HERO_SLIDES.map((slide, idx) => (
-            <button
-              key={slide.src}
-              type="button"
-              onClick={() => setActive(idx)}
-              className={`relative w-14 h-11 rounded-lg overflow-hidden shrink-0 border-2 transition-all ${
-                idx === active
-                  ? "border-amber-600 ring-2 ring-amber-200 scale-105"
-                  : "border-slate-200 opacity-70 hover:opacity-100"
-              }`}
-            >
-              <Image
-                src={slide.src}
-                alt={`Slide ${idx + 1}`}
-                fill
-                sizes="64px"
-                className="object-cover"
-              />
-            </button>
-          ))}
-          <div className="ml-auto hidden sm:block text-[11px] font-medium text-slate-500 truncate max-w-[180px]">
-            {caption}
+            ))}
           </div>
         </div>
 
-        {/* Organization Identity Footer Bar */}
+        {/* Clean Organization Identity Bar */}
         <div className="p-4 sm:p-5 bg-white border-t border-amber-100 flex items-center gap-3.5">
           <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <Users className="w-5 h-5" />
@@ -223,7 +194,7 @@ export function HeroSlider({
         </div>
       </div>
 
-      {/* Fullscreen Lightbox Modal */}
+      {/* Click-to-Zoom Lightbox */}
       {lightboxOpen && (
         <div
           role="dialog"
@@ -248,7 +219,7 @@ export function HeroSlider({
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="relative h-[70vh] bg-slate-900">
+            <div className="relative h-[75vh] bg-slate-900">
               <Image
                 src={current.src}
                 alt={caption}
