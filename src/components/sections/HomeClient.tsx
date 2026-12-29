@@ -22,6 +22,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { HeroSlider } from "@/components/ui/HeroSlider";
+import { HeroTypewriter } from "@/components/ui/HeroTypewriter";
 import type { ActivityItem, GalleryItem } from "@/types";
 import { ORG_CONFIG } from "@/lib/config";
 
@@ -78,52 +79,11 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   <span>{t.home.heroBadge}</span>
                 </div>
 
-                {lang === "hi" ? (
-                  <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0f294a] tracking-tight leading-[1.2]">
-                    संवेदनशील सेवा और{" "}
-                    <span className="relative inline-block text-amber-600">
-                      सशक्त समाज
-                      <svg
-                        viewBox="0 0 220 12"
-                        fill="none"
-                        aria-hidden="true"
-                        className="absolute -bottom-1.5 left-0 w-full h-3 text-amber-500"
-                      >
-                        <path
-                          d="M2 9C60 2 145 2 218 8"
-                          stroke="currentColor"
-                          strokeWidth="3.5"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </span>{" "}
-                    का संकल्प
-                  </h1>
-                ) : (
-                  <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0f294a] tracking-tight leading-[1.18]">
-                    Compassionate Service for{" "}
-                    <span className="relative inline-block text-amber-600">
-                      Stronger Communities
-                      <svg
-                        viewBox="0 0 280 12"
-                        fill="none"
-                        aria-hidden="true"
-                        className="absolute -bottom-1.5 left-0 w-full h-3 text-amber-500"
-                      >
-                        <path
-                          d="M2 9C80 2 190 2 278 8"
-                          stroke="currentColor"
-                          strokeWidth="3.5"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </span>
-                  </h1>
-                )}
-
-                <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
-                  {t.home.heroSubtitle}
-                </p>
+                <HeroTypewriter
+                  key={lang}
+                  lang={lang}
+                  subtitle={t.home.heroSubtitle}
+                />
 
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   <Link
