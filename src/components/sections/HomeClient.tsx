@@ -71,8 +71,8 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
           />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
-            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <div className="lg:col-span-7 space-y-6">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-6 space-y-6">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50/95 border border-amber-200/90 text-amber-900 text-xs font-semibold shadow-2xs">
                   <MapPin className="w-3.5 h-3.5 text-amber-600" />
                   <span>{t.home.heroBadge}</span>
@@ -177,7 +177,7 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-6">
                 <HeroSlider
                   lang={lang}
                   fullName={t.brand.fullName}

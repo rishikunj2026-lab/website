@@ -112,7 +112,7 @@ export function HeroSlider({
 
         {/* Main Premium Carousel Card */}
         <div className="relative z-10 rounded-[32px] overflow-hidden border border-[#F5B52E]/55 shadow-[0_24px_60px_-15px_rgba(20,44,76,0.28)] bg-[#142C4C]">
-          {/* Upper Landscape 16:9 Image Viewport */}
+          {/* Upper Image Viewport — Fits Full Content Without Cropping */}
           <div
             onClick={() => setLightboxOpen(true)}
             onTouchStart={handleTouchStart}
@@ -123,7 +123,7 @@ export function HeroSlider({
               if (e.key === "Enter" || e.key === " ") setLightboxOpen(true);
             }}
             aria-label={`View ${caption}`}
-            className="group relative w-full aspect-video overflow-hidden cursor-pointer bg-[#142C4C]"
+            className="group relative w-full h-[300px] sm:h-[380px] lg:h-[420px] overflow-hidden cursor-pointer bg-[#142C4C]"
           >
             {HERO_SLIDES.map((slide, idx) => {
               const isActive = idx === active;
@@ -133,16 +133,23 @@ export function HeroSlider({
                   className={`absolute inset-0 transition-all duration-700 ease-out ${
                     isActive
                       ? "opacity-100 scale-100"
-                      : "opacity-0 scale-[1.04] pointer-events-none"
+                      : "opacity-0 scale-[1.03] pointer-events-none"
                   }`}
                 >
+                  <Image
+                    src={slide.src}
+                    alt=""
+                    fill
+                    aria-hidden="true"
+                    className="object-cover scale-110 blur-2xl opacity-45"
+                  />
                   <Image
                     src={slide.src}
                     alt={lang === "hi" ? slide.titleHi : slide.titleEn}
                     fill
                     priority={idx === 0}
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-contain p-1.5 transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
               );
