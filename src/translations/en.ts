@@ -1,9 +1,8 @@
 export const en = {
   brand: {
     name: "Rishikunj",
+    fullName: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla",
     tagline: "Social Welfare & Community Development",
-    previousNameLabel: "Formerly",
-    previousName: "Rishidhara Seva Sansthan",
     location: "Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, India",
     shortLocation: "Sandla, Tehsil Badnawar, Dist. Dhar, MP",
   },

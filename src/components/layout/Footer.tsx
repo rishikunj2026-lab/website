@@ -22,7 +22,7 @@ export function Footer() {
                   {t.brand.name}
                 </div>
                 <div className="text-xs text-amber-400 font-medium">
-                  {t.brand.previousNameLabel}: {t.brand.previousName}
+                  {t.brand.fullName}
                 </div>
               </div>
             </div>

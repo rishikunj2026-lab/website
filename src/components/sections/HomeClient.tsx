@@ -89,17 +89,17 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   <div className="relative aspect-square w-full bg-[#0f294a]">
                     <Image
                       src="/images/rishikunj-hero.jpg"
-                      alt="Rishikunj — Formerly Rishidhara Seva Sansthan"
+                      alt="सेवाश्री श्री ऋषिकुंज शिक्षा एवं समाज सेवा समिति, संदला"
                       fill
                       priority
                       className="object-cover"
                     />
                   </div>
                   <div className="p-5 bg-white border-t border-amber-100">
-                    <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
-                      {t.brand.previousNameLabel}: {t.brand.previousName}
+                    <div className="text-xs sm:text-sm font-bold text-amber-800">
+                      {t.brand.fullName}
                     </div>
-                    <div className="text-sm font-semibold text-[#0f294a] mt-1">
+                    <div className="text-xs sm:text-sm font-semibold text-[#0f294a] mt-1">
                       {ORG_CONFIG.location[lang]}
                     </div>
                   </div>

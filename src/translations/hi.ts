@@ -3,9 +3,8 @@ import type { TranslationDictionary } from "./en";
 export const hi: TranslationDictionary = {
   brand: {
     name: "ऋषिकुञ्ज",
+    fullName: "सेवाश्री श्री ऋषिकुंज शिक्षा एवं समाज सेवा समिति, संदला",
     tagline: "समाज सेवा एवं सामुदायिक विकास",
-    previousNameLabel: "पूर्व नाम",
-    previousName: "ऋषिधारा सेवा संस्थान",
     location: "संदला, तहसील बदनावर, जिला धार, मध्य प्रदेश, भारत",
     shortLocation: "संदला, तहसील बदनावर, जिला धार, म.प्र.",
   },
