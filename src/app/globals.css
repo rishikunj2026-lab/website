@@ -2,21 +2,23 @@
 
 :root {
   --background: #f8fafc;
-  --foreground: #0f172a;
-  --navy: #0f294a;
-  --navy-dark: #091b33;
-  --saffron: #d97706;
-  --saffron-soft: #fff7ed;
+  --foreground: #0b1f38;
+  --navy: #142c4c;
+  --navy-deep: #0b1f38;
+  --saffron: #e98a08;
+  --golden: #f5b52e;
+  --cream: #fff9ed;
+  --muted: #667085;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy-900: #091b33;
-  --color-navy-800: #0f294a;
-  --color-navy-700: #1a3b66;
-  --color-saffron-600: #d97706;
-  --color-saffron-700: #b45309;
+  --color-navy-900: #0b1f38;
+  --color-navy-800: #142c4c;
+  --color-navy-700: #1d3c66;
+  --color-saffron-600: #e98a08;
+  --color-saffron-500: #f5b52e;
   --font-sans: var(--font-jakarta), var(--font-devanagari), system-ui, sans-serif;
 }
 
@@ -28,4 +30,38 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-jakarta), var(--font-devanagari), system-ui, sans-serif;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-enter {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-enter-delay-1 {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-hero-enter-delay-2 {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-enter,
+  .animate-hero-enter-delay-1,
+  .animate-hero-enter-delay-2 {
+    animation: none;
+  }
 }

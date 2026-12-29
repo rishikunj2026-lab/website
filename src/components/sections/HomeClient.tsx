@@ -53,30 +53,35 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-[#fdfaf3] border-b border-amber-100">
-          {/* Hero Banner Background with Temple (left) & Foliage (right) visible */}
+        <section className="relative overflow-x-clip bg-[#FFF9ED] border-b border-[#F5B52E]/25">
+          {/* Subtle Temple Silhouette & Foliage Background */}
           <Image
             src="/images/hero-banner.jpg"
             alt=""
             fill
             priority
             aria-hidden="true"
-            className="object-cover object-left sm:object-center opacity-55"
+            className="object-cover object-left sm:object-center opacity-40"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#fdfaf3]/35 via-[#fdfaf3]/82 to-[#fdfaf3]/45"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,249,237,0.55),rgba(255,249,237,0.92)_55%,rgba(255,255,255,0.72))]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#fdfaf3]/40 via-transparent to-[#fdfaf3]/65"
+            className="absolute inset-0 bg-gradient-to-b from-[#FFF9ED]/45 via-transparent to-[#FFF9ED]/75"
+          />
+          {/* Minimal Saffron Organic Accent */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#F5B52E]/10 blur-3xl"
           />
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50/95 border border-amber-200/90 text-amber-900 text-xs font-semibold shadow-2xs">
-                  <MapPin className="w-3.5 h-3.5 text-amber-600" />
+                <div className="animate-hero-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E98A08]/40 text-[#142C4C] text-xs font-semibold shadow-[0_2px_10px_-3px_rgba(233,138,8,0.18)] backdrop-blur-xs">
+                  <MapPin className="w-3.5 h-3.5 text-[#E98A08] shrink-0" />
                   <span>{t.home.heroBadge}</span>
                 </div>
 
@@ -86,52 +91,52 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   subtitle={t.home.heroSubtitle}
                 />
 
-                <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <div className="animate-hero-enter-delay-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
                   <Link
                     href="/volunteer"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0f294a] hover:bg-[#1a3b66] text-white font-semibold shadow-md transition-colors"
+                    className="group inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-full bg-[#142C4C] hover:bg-[#0B1F38] text-white text-sm font-semibold shadow-[0_10px_24px_-8px_rgba(20,44,76,0.45)] transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <span>{t.home.heroPrimaryCta}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                   <Link
                     href="/activities"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-amber-50 text-[#0f294a] border border-slate-300 font-semibold shadow-xs transition-colors"
+                    className="group inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-full bg-white/95 hover:bg-[#FFF9ED] text-[#142C4C] border border-[#142C4C]/20 hover:border-[#E98A08] text-sm font-semibold shadow-xs transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <span>{t.nav.activities}</span>
-                    <ArrowRight className="w-4 h-4 text-amber-600" />
+                    <ArrowRight className="w-4 h-4 text-[#E98A08] transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
 
-                {/* 4 Official Rishikunj Pillars */}
-                <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {/* 4 Official Rishikunj Feature Cards */}
+                <div className="animate-hero-enter-delay-2 pt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
                     {
-                      num: "1",
+                      num: "01",
                       icon: GraduationCap,
                       title: lang === "hi" ? "शिक्षा" : "Education",
                       sub:
                         lang === "hi"
                           ? "शिक्षित समाज, सशक्त राष्ट्र"
                           : "Educated Society, Strong Nation",
-                      ring: "border-rose-200/80 bg-rose-50/75",
-                      badge: "bg-rose-600 text-white",
-                      titleColor: "text-rose-700",
+                      cardBg: "bg-[#FFF5F5]/90 border-rose-200/80 hover:border-rose-300",
+                      iconBox: "bg-rose-100/90 text-rose-700",
+                      titleColor: "text-[#142C4C]",
                     },
                     {
-                      num: "2",
+                      num: "02",
                       icon: ShieldCheck,
                       title: lang === "hi" ? "सुरक्षा" : "Protection",
                       sub:
                         lang === "hi"
                           ? "सुरक्षित जीवन, सुखी समाज"
                           : "Safe Life, Happy Society",
-                      ring: "border-sky-200/80 bg-sky-50/75",
-                      badge: "bg-[#142C4C] text-white",
+                      cardBg: "bg-[#F2F6FC]/90 border-[#142C4C]/15 hover:border-[#142C4C]/35",
+                      iconBox: "bg-[#142C4C]/10 text-[#142C4C]",
                       titleColor: "text-[#142C4C]",
                     },
                     {
-                      num: "3",
+                      num: "03",
                       icon: Sprout,
                       title:
                         lang === "hi" ? "पर्यावरण संरक्षण" : "Environment",
@@ -139,39 +144,39 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                         lang === "hi"
                           ? "हरियाली बढ़ाएं, जीवन बचाएं"
                           : "Grow Greenery, Save Lives",
-                      ring: "border-emerald-200/80 bg-emerald-50/75",
-                      badge: "bg-emerald-700 text-white",
-                      titleColor: "text-emerald-800",
+                      cardBg: "bg-[#F2FAF5]/90 border-emerald-200/80 hover:border-emerald-300",
+                      iconBox: "bg-emerald-100/90 text-emerald-700",
+                      titleColor: "text-[#142C4C]",
                     },
                     {
-                      num: "4",
+                      num: "04",
                       icon: Heart,
                       title: lang === "hi" ? "गौ सेवा" : "Gau Seva",
                       sub:
                         lang === "hi"
-                          ? "गौ रक्षा, संस्कृति रक्षा हमारा संकल्प"
+                          ? "गौ रक्षा, संस्कृति रक्षा संकल्प"
                           : "Cow & Culture Protection",
-                      ring: "border-amber-200/90 bg-amber-50/80",
-                      badge: "bg-[#E98A08] text-white",
-                      titleColor: "text-amber-800",
+                      cardBg: "bg-[#FFF9ED]/95 border-[#F5B52E]/50 hover:border-[#E98A08]",
+                      iconBox: "bg-[#F5B52E]/25 text-[#E98A08]",
+                      titleColor: "text-[#142C4C]",
                     },
-                  ].map(({ num, icon: Icon, title, sub, ring, badge, titleColor }) => (
+                  ].map(({ num, icon: Icon, title, sub, cardBg, iconBox, titleColor }) => (
                     <div
                       key={num}
-                      className={`relative rounded-2xl border p-3 shadow-2xs backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5 ${ring}`}
+                      className={`h-full rounded-2xl border p-3.5 shadow-[0_6px_18px_-8px_rgba(20,44,76,0.12)] backdrop-blur-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_24px_-10px_rgba(20,44,76,0.2)] flex flex-col ${cardBg}`}
                     >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span
-                          className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center ${badge}`}
-                        >
+                      <div className="flex items-center justify-between mb-2.5">
+                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${iconBox}`}>
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="text-[10px] font-bold tracking-wider text-[#667085]">
                           {num}
                         </span>
-                        <Icon className={`w-4 h-4 ${titleColor}`} />
                       </div>
-                      <div className={`text-xs sm:text-sm font-extrabold leading-tight ${titleColor}`}>
+                      <div className={`text-xs sm:text-sm font-extrabold leading-snug ${titleColor}`}>
                         {title}
                       </div>
-                      <p className="text-[11px] text-slate-700 leading-snug mt-1">
+                      <p className="text-[11px] text-[#667085] leading-relaxed mt-1">
                         {sub}
                       </p>
                     </div>
@@ -202,12 +207,12 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
             >
               <path
                 d="M0 32C260 72 560 4 920 36C1160 56 1320 42 1440 24V70H0V32Z"
-                fill="#D97706"
-                fillOpacity="0.85"
+                fill="#E98A08"
+                fillOpacity="0.88"
               />
               <path
                 d="M0 44C300 76 620 14 980 44C1200 62 1350 48 1440 34V70H0V44Z"
-                fill="#0F294A"
+                fill="#142C4C"
               />
               <path
                 d="M0 58C360 72 720 38 1080 56C1260 65 1370 60 1440 52V70H0V58Z"

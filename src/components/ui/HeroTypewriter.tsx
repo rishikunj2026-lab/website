@@ -107,17 +107,17 @@ export function HeroTypewriter({ lang, subtitle }: HeroTypewriterProps) {
 
   return (
     <>
-      <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0f294a] tracking-tight leading-[1.2] min-h-[4.8rem] sm:min-h-[7.5rem]">
+      <h1 className="animate-hero-enter text-3xl sm:text-5xl font-extrabold text-[#142C4C] tracking-tight leading-[1.22] min-h-[4.8rem] sm:min-h-[7.5rem]">
         <span>{visibleBefore}</span>
         {visibleHighlight && (
-          <span className="relative inline-block text-amber-600">
+          <span className="relative inline-block text-[#E98A08]">
             {visibleHighlight}
             {highlightDone && (
               <svg
                 viewBox={`0 0 ${titleConfig.underlineWidth} 12`}
                 fill="none"
                 aria-hidden="true"
-                className="absolute -bottom-1.5 left-0 w-full h-3 text-amber-500"
+                className="absolute -bottom-1.5 left-0 w-full h-3 text-[#F5B52E]"
               >
                 <path
                   d={`M2 9C70 2 170 2 ${Number(titleConfig.underlineWidth) - 2} 8`}
@@ -133,17 +133,17 @@ export function HeroTypewriter({ lang, subtitle }: HeroTypewriterProps) {
         {!titleDone && (
           <span
             aria-hidden="true"
-            className="inline-block w-[3px] h-[0.9em] bg-amber-600 ml-1 align-middle animate-pulse"
+            className="inline-block w-[3px] h-[0.9em] bg-[#E98A08] ml-1 align-middle animate-pulse"
           />
         )}
       </h1>
 
-      <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl min-h-[5.5rem] sm:min-h-[5.25rem]">
+      <p className="animate-hero-enter-delay-1 text-base sm:text-[17px] text-[#667085] leading-[1.75] max-w-xl min-h-[5.5rem] sm:min-h-[5.25rem]">
         {subtitleSegments.slice(0, subtitleCount).join("")}
         {titleDone && !subtitleDone && (
           <span
             aria-hidden="true"
-            className="inline-block w-[2px] h-[1em] bg-[#0f294a] ml-0.5 align-middle animate-pulse"
+            className="inline-block w-[2px] h-[1em] bg-[#142C4C] ml-0.5 align-middle animate-pulse"
           />
         )}
       </p>

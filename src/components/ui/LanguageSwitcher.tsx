@@ -8,17 +8,17 @@ export function LanguageSwitcher() {
 
   return (
     <div
-      className="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 p-0.5 text-xs font-semibold"
+      className="inline-flex items-center rounded-full bg-[#FFF9ED] border border-[#F5B52E]/45 p-0.5 text-xs font-semibold shadow-2xs"
       role="group"
       aria-label="Language Switcher"
     >
       <button
         type="button"
         onClick={() => setLang("en")}
-        className={`px-2.5 py-1 rounded-full transition-colors ${
+        className={`px-3 py-1.5 rounded-full transition-all duration-200 ${
           lang === "en"
-            ? "bg-[#0f294a] text-white shadow-xs"
-            : "text-slate-700 hover:text-[#0f294a]"
+            ? "bg-[#142C4C] text-white shadow-xs"
+            : "text-[#667085] hover:text-[#142C4C]"
         }`}
       >
         EN
@@ -26,10 +26,10 @@ export function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setLang("hi")}
-        className={`px-2.5 py-1 rounded-full transition-colors ${
+        className={`px-3 py-1.5 rounded-full transition-all duration-200 ${
           lang === "hi"
-            ? "bg-[#0f294a] text-white shadow-xs"
-            : "text-slate-700 hover:text-[#0f294a]"
+            ? "bg-[#142C4C] text-white shadow-xs"
+            : "text-[#667085] hover:text-[#142C4C]"
         }`}
       >
         हिंदी

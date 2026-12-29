@@ -29,20 +29,20 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#142C4C]/10 shadow-[0_2px_16px_-6px_rgba(20,44,76,0.08)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
           <Link
             href="/"
-            className="flex items-center gap-3 min-w-0"
+            className="flex items-center gap-3 min-w-0 group"
             onClick={() => setMobileOpen(false)}
           >
-            <RishikunjLogo className="w-10 h-10 sm:w-11 sm:h-11" />
+            <RishikunjLogo className="w-10 h-10 sm:w-12 sm:h-12 transition-transform duration-200 group-hover:scale-105" />
             <div className="min-w-0">
-              <div className="text-lg sm:text-xl font-extrabold text-[#0f294a] tracking-tight truncate">
+              <div className="text-lg sm:text-xl font-extrabold text-[#142C4C] tracking-tight truncate">
                 {t.brand.name}
               </div>
-              <div className="hidden sm:block text-[11px] text-slate-500 font-medium truncate">
+              <div className="hidden sm:block text-[11px] text-[#667085] font-medium truncate">
                 {t.brand.shortLocation}
               </div>
             </div>
@@ -50,30 +50,33 @@ export function Header() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 text-sm font-semibold"
+            className="hidden lg:flex items-center gap-2 text-sm font-semibold"
           >
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`px-3 py-2 rounded-lg transition-colors ${
-                  isActive(item.href)
-                    ? "text-[#0f294a] bg-slate-100"
-                    : "text-slate-600 hover:text-[#0f294a] hover:bg-slate-50"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navLinks.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative px-3.5 py-2 rounded-lg transition-colors duration-200 after:content-[''] after:absolute after:left-3.5 after:right-3.5 after:bottom-1 after:h-[2px] after:rounded-full after:bg-[#E98A08] after:transition-transform after:duration-200 ${
+                    active
+                      ? "text-[#142C4C] bg-[#FFF9ED] after:scale-x-100"
+                      : "text-[#667085] hover:text-[#142C4C] hover:bg-slate-50/80 after:scale-x-0 hover:after:scale-x-100"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-3">
             <LanguageSwitcher />
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"
+              className="lg:hidden p-2 rounded-xl border border-slate-200 text-[#142C4C] hover:bg-[#FFF9ED] transition-colors"
               aria-label="Toggle Menu"
               aria-expanded={mobileOpen}
             >
@@ -96,10 +99,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   isActive(item.href)
-                    ? "bg-slate-100 text-[#0f294a]"
-                    : "text-slate-700 hover:bg-slate-50"
+                    ? "bg-[#FFF9ED] text-[#142C4C] border border-[#F5B52E]/40"
+                    : "text-[#667085] hover:text-[#142C4C] hover:bg-slate-50"
                 }`}
               >
                 {item.label}
@@ -108,7 +111,7 @@ export function Header() {
             <Link
               href="/admin"
               onClick={() => setMobileOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-500 hover:bg-slate-50"
+              className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#667085] hover:text-[#142C4C] hover:bg-slate-50"
             >
               {t.nav.admin}
             </Link>
