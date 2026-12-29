@@ -2,10 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { RishikunjLogo } from "@/components/ui/RishikunjLogo";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 
 export function Header() {
@@ -37,14 +37,18 @@ export function Header() {
             className="flex items-center gap-3 min-w-0 group"
             onClick={() => setMobileOpen(false)}
           >
-            <RishikunjLogo className="w-10 h-10 sm:w-12 sm:h-12 transition-transform duration-200 group-hover:scale-105" />
-            <div className="min-w-0">
-              <div className="text-lg sm:text-xl font-extrabold text-[#142C4C] tracking-tight truncate">
-                {t.brand.name}
-              </div>
-              <div className="hidden sm:block text-[11px] text-[#667085] font-medium truncate">
-                {t.brand.shortLocation}
-              </div>
+            <div className="relative h-11 w-32 sm:h-14 sm:w-40 shrink-0 transition-transform duration-200 group-hover:scale-[1.02]">
+              <Image
+                src="/images/rishikunj-wordmark.png"
+                alt={t.brand.fullName}
+                fill
+                sizes="160px"
+                priority
+                className="object-contain object-left"
+              />
+            </div>
+            <div className="hidden xl:block text-[11px] text-[#667085] font-medium truncate border-l border-slate-200 pl-3">
+              {t.brand.shortLocation}
             </div>
           </Link>
 
