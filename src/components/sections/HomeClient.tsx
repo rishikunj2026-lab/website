@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Target,
   Eye,
+  Heart,
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Header } from "@/components/layout/Header";
@@ -49,43 +50,130 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-white via-amber-50/25 to-slate-50 border-b border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <section className="relative overflow-hidden bg-[#fdfaf3] border-b border-amber-100">
+          {/* Subtle Hero Banner Background */}
+          <Image
+            src="/images/hero-banner.jpg"
+            alt=""
+            fill
+            priority
+            aria-hidden="true"
+            className="object-cover object-center opacity-30"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#fdfaf3]/95 via-[#fdfaf3]/85 to-[#fdfaf3]/75"
+          />
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-semibold shadow-2xs">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50/95 border border-amber-200/90 text-amber-900 text-xs font-semibold shadow-2xs">
                   <MapPin className="w-3.5 h-3.5 text-amber-600" />
                   <span>{t.home.heroBadge}</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0f294a] tracking-tight leading-[1.15]">
-                  {t.home.heroTitle}
-                </h1>
+                {lang === "hi" ? (
+                  <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0f294a] tracking-tight leading-[1.2]">
+                    संवेदनशील सेवा और{" "}
+                    <span className="relative inline-block text-amber-600">
+                      सशक्त समाज
+                      <svg
+                        viewBox="0 0 220 12"
+                        fill="none"
+                        aria-hidden="true"
+                        className="absolute -bottom-1.5 left-0 w-full h-3 text-amber-500"
+                      >
+                        <path
+                          d="M2 9C60 2 145 2 218 8"
+                          stroke="currentColor"
+                          strokeWidth="3.5"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>{" "}
+                    का संकल्प
+                  </h1>
+                ) : (
+                  <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0f294a] tracking-tight leading-[1.18]">
+                    Compassionate Service for{" "}
+                    <span className="relative inline-block text-amber-600">
+                      Stronger Communities
+                      <svg
+                        viewBox="0 0 280 12"
+                        fill="none"
+                        aria-hidden="true"
+                        className="absolute -bottom-1.5 left-0 w-full h-3 text-amber-500"
+                      >
+                        <path
+                          d="M2 9C80 2 190 2 278 8"
+                          stroke="currentColor"
+                          strokeWidth="3.5"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
+                  </h1>
+                )}
 
-                <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
                   {t.home.heroSubtitle}
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
+                <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   <Link
                     href="/volunteer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0f294a] hover:bg-[#1a3b66] text-white font-semibold shadow-sm transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0f294a] hover:bg-[#1a3b66] text-white font-semibold shadow-md transition-colors"
                   >
                     <span>{t.home.heroPrimaryCta}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/activities"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-amber-50 text-[#0f294a] border border-slate-300 hover:border-amber-300 font-semibold shadow-2xs transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-amber-50 text-[#0f294a] border border-slate-300 font-semibold shadow-xs transition-colors"
                   >
                     <span>{t.nav.activities}</span>
                     <ArrowRight className="w-4 h-4 text-amber-600" />
                   </Link>
                 </div>
+
+                {/* 4-Pillar Mini Strip */}
+                <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x sm:divide-amber-200/80 max-w-xl">
+                  {[
+                    {
+                      icon: HeartHandshake,
+                      label: lang === "hi" ? "सेवा" : "Service",
+                    },
+                    {
+                      icon: Sprout,
+                      label: lang === "hi" ? "पर्यावरण संरक्षण" : "Environment",
+                    },
+                    {
+                      icon: Users,
+                      label: lang === "hi" ? "सामाजिक उत्थान" : "Upliftment",
+                    },
+                    {
+                      icon: Heart,
+                      label: lang === "hi" ? "जीव दया" : "Animal Care",
+                    },
+                  ].map(({ icon: Icon, label }, idx) => (
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center px-2"
+                    >
+                      <div className="w-10 h-10 rounded-full bg-amber-100/80 border border-amber-200/80 text-[#0f294a] flex items-center justify-center mb-1.5">
+                        <Icon className="w-4 h-4 text-amber-700" />
+                      </div>
+                      <span className="text-xs font-semibold text-slate-700">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="lg:col-span-5">
-                <div className="relative rounded-2xl overflow-hidden border border-amber-200/80 shadow-xl bg-white">
+                <div className="relative rounded-3xl overflow-hidden border border-amber-200/90 shadow-2xl bg-white">
                   <div className="relative aspect-square w-full bg-[#0f294a]">
                     <Image
                       src="/images/rishikunj-hero.jpg"
@@ -95,17 +183,49 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                       className="object-cover"
                     />
                   </div>
-                  <div className="p-5 bg-white border-t border-amber-100">
-                    <div className="text-xs sm:text-sm font-bold text-amber-800">
-                      {t.brand.fullName}
+                  <div className="p-4 sm:p-5 bg-white border-t border-amber-100 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                      <Users className="w-5 h-5" />
                     </div>
-                    <div className="text-xs sm:text-sm font-semibold text-[#0f294a] mt-1">
-                      {ORG_CONFIG.location[lang]}
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-bold text-[#0f294a] leading-snug">
+                        {t.brand.fullName}
+                      </div>
+                      <div className="text-xs text-slate-600 mt-0.5">
+                        {ORG_CONFIG.location[lang]}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Bottom Decorative Wave Divider */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 pointer-events-none leading-none"
+          >
+            <svg
+              viewBox="0 0 1440 70"
+              fill="none"
+              preserveAspectRatio="none"
+              className="w-full h-10 sm:h-14"
+            >
+              <path
+                d="M0 32C260 72 560 4 920 36C1160 56 1320 42 1440 24V70H0V32Z"
+                fill="#D97706"
+                fillOpacity="0.85"
+              />
+              <path
+                d="M0 44C300 76 620 14 980 44C1200 62 1350 48 1440 34V70H0V44Z"
+                fill="#0F294A"
+              />
+              <path
+                d="M0 58C360 72 720 38 1080 56C1260 65 1370 60 1440 52V70H0V58Z"
+                fill="#F8FAFC"
+              />
+            </svg>
           </div>
         </section>
 
