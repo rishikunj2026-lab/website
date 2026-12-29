@@ -91,6 +91,25 @@ export function HeroSlider({
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
+        {/* Left / Right Circular Navigation Arrows on Outer Card Border */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous slide"
+          className="absolute left-1 sm:-left-5 top-[42%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-[#E98A08] text-[#142C4C] hover:text-white border border-[#F5B52E]/50 shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next slide"
+          className="absolute right-1 sm:-right-5 top-[42%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-[#E98A08] text-[#142C4C] hover:text-white border border-[#F5B52E]/50 shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
         {/* Main Premium Carousel Card */}
         <div className="relative z-10 rounded-[32px] overflow-hidden border border-[#F5B52E]/55 shadow-[0_24px_60px_-15px_rgba(20,44,76,0.28)] bg-[#142C4C]">
           {/* Upper Landscape 16:9 Image Viewport */}
@@ -128,31 +147,6 @@ export function HeroSlider({
                 </div>
               );
             })}
-
-            {/* Left / Right Circular Navigation Arrows */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                prev();
-              }}
-              aria-label="Previous slide"
-              className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-[#E98A08] text-[#142C4C] hover:text-white shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                next();
-              }}
-              aria-label="Next slide"
-              className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-[#E98A08] text-[#142C4C] hover:text-white shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
           </div>
 
           {/* Bottom Navy-to-Dark Information Bar */}
