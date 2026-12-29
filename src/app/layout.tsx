@@ -24,11 +24,11 @@ export const metadata: Metadata = {
     template: "%s | Rishikunj",
   },
   description:
-    "Rishikunj (formerly Rishidhara Seva Sansthan) is a social service organization in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh focused on voluntary blood donation, rural development, environmental protection, animal welfare, and social awareness.",
+    "Rishikunj (Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla) is a social service organization in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh focused on voluntary blood donation, rural development, environmental protection, animal welfare, and social awareness.",
   keywords: [
     "Rishikunj",
     "Rishikunj Sandla",
-    "Rishidhara Seva Sansthan",
+    "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti Sandla",
     "NGO in Madhya Pradesh",
     "NGO in Dhar",
     "Badnawar NGO",

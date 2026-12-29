@@ -44,13 +44,13 @@ export const en = {
     heroBadge: "Sandla, Tehsil Badnawar, District Dhar • Madhya Pradesh",
     heroTitle: "Compassionate Service for Stronger Communities",
     heroSubtitle:
-      "Rishikunj (formerly Rishidhara Seva Sansthan) is a grassroots social service organization dedicated to voluntary blood donation, rural development, environmental protection, animal welfare, and social awareness in Madhya Pradesh.",
+      "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla (Rishikunj) is a grassroots social service organization dedicated to voluntary blood donation, rural development, environmental protection, animal welfare, and social awareness in Madhya Pradesh.",
     heroPrimaryCta: "Become a Volunteer",
     heroSecondaryCta: "Blood Donation Drive",
     aboutHeading: "About Rishikunj",
     aboutTitle: "Rooted in Sandla, Serving Humanity with Integrity",
     aboutDesc1:
-      "Rishikunj, previously known as Rishidhara Seva Sansthan, works alongside local citizens, youth, and families in Sandla (Tehsil Badnawar, District Dhar, Madhya Pradesh) to nurture self-reliant, compassionate, and aware communities.",
+      "Rishikunj (Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla) works alongside local citizens, youth, and families in Sandla (Tehsil Badnawar, District Dhar, Madhya Pradesh) to nurture self-reliant, compassionate, and aware communities.",
     aboutDesc2:
       "We focus on practical humanitarian action—encouraging voluntary blood donation, supporting rural upliftment, protecting our local environment, and caring for animals—guided by transparency and community participation.",
     missionTitle: "Our Mission",
@@ -103,7 +103,7 @@ export const en = {
       "Understanding our roots, purpose, values, and commitment to Sandla and Madhya Pradesh.",
     introTitle: "Who We Are",
     introP1:
-      "Rishikunj, formerly known as Rishidhara Seva Sansthan, is a social service organization based in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, India.",
+      "Rishikunj (Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla) is a social service organization based in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, India.",
     introP2:
       "Our work centers on honest, people-led social welfare—bringing neighbors, youth, and well-wishers together for voluntary blood donation, social awareness, rural development, environmental protection, and animal welfare.",
     purposeTitle: "Our Purpose",
@@ -137,7 +137,7 @@ export const en = {
     ],
     historyTitle: "Organization History",
     historyText:
-      "Originally established under the name Rishidhara Seva Sansthan, the organization evolved into Rishikunj to reflect a renewed, unified commitment to community service in Sandla, Tehsil Badnawar, District Dhar.",
+      "Established in Sandla, Tehsil Badnawar, District Dhar, Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti (Rishikunj) reflects a unified commitment to grassroots community service, education, and social welfare.",
     teamTitle: "Team & Leadership",
     teamNote:
       "Verified office-bearer names and roles are maintained by the organization and will be published here once officially provided. We do not list unverified names or credentials.",
@@ -230,7 +230,7 @@ export const en = {
   },
   footer: {
     description:
-      "Rishikunj (formerly Rishidhara Seva Sansthan) is a social service organization in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, dedicated to community welfare, voluntary blood donation, and rural & environmental upliftment.",
+      "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla (Rishikunj) is a social service organization in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, dedicated to community welfare, voluntary blood donation, and rural & environmental upliftment.",
     quickLinks: "Quick Links",
     focusAreas: "Focus Areas",
     contactDetails: "Location & Contact",

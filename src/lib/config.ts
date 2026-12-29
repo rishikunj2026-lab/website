@@ -16,9 +16,9 @@ export const ORG_CONFIG = {
     en: "Rishikunj",
     hi: "ऋषिकुञ्ज",
   },
-  previousName: {
-    en: "Rishidhara Seva Sansthan",
-    hi: "ऋषिधारा सेवा संस्थान",
+  fullName: {
+    en: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla",
+    hi: "सेवाश्री श्री ऋषिकुंज शिक्षा एवं समाज सेवा समिति, संदला",
   },
   location: {
     en: "Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, India",
