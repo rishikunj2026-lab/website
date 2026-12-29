@@ -55,13 +55,30 @@ body {
   animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+    filter: drop-shadow(0 2px 8px rgba(233, 138, 8, 0.2));
+  }
+  50% {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 5px 14px rgba(245, 181, 46, 0.38));
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-hero-enter,
   .animate-hero-enter-delay-1,
-  .animate-hero-enter-delay-2 {
+  .animate-hero-enter-delay-2,
+  .animate-logo-float {
     animation: none;
   }
 }
