@@ -1,46 +1,32 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 
 /**
- * 3D-animated vector SVG wordmark for Rishikunj.
- * Performs a smooth 360-degree 3D Y-axis rotation on hover or click.
+ * Vector SVG wordmark for Rishikunj with an animated flickering sacred flame
+ * above the golden lotus, while keeping the text steady and crisp.
  */
 export function RishikunjAnimatedLogo({
   className = "h-13 w-44 sm:h-15 sm:w-52",
 }: {
   className?: string;
 }) {
-  const [spinning, setSpinning] = useState(false);
-
-  const triggerSpin = () => {
-    setSpinning(true);
-    setTimeout(() => setSpinning(false), 1100);
-  };
-
   return (
-    <div
-      className={`logo-3d-stage relative flex items-center justify-center ${className}`}
-      onClick={triggerSpin}
-    >
+    <div className={`relative flex items-center justify-center ${className}`}>
       {/* Subtle warm golden radial glow */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -inset-x-2 inset-y-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,181,46,0.18),transparent_70%)] opacity-85 transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      <div
-        className={`logo-3d-card relative w-full h-full flex items-center justify-center ${
-          spinning ? "is-spinning" : ""
-        }`}
-      >
+      <div className="relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
         <svg
           viewBox="0 0 360 112"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
           aria-label="ऋषिकुञ्ज"
-          className="w-full h-full drop-shadow-[0_3px_8px_rgba(233,138,8,0.25)]"
+          className="w-full h-full drop-shadow-[0_3px_8px_rgba(233,138,8,0.22)]"
         >
           <defs>
             <linearGradient id="rkGold" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -60,17 +46,19 @@ export function RishikunjAnimatedLogo({
             </linearGradient>
           </defs>
 
-          {/* Sacred Flame Above Lotus */}
-          <path
-            d="M180 4C185 13 190 19 190 25C190 31 185.5 35 180 35C174.5 35 170 31 170 25C170 19 175 13 180 4Z"
-            fill="url(#rkFlame)"
-            stroke="#B45309"
-            strokeWidth="1"
-          />
-          <path
-            d="M180 13C182.5 18 184.5 21 184.5 24.5C184.5 27.5 182.5 30 180 30C177.5 30 175.5 27.5 175.5 24.5C175.5 21 177.5 18 180 13Z"
-            fill="#FEF9C3"
-          />
+          {/* Animated Sacred Flame Above Lotus */}
+          <g className="animate-flame-flicker">
+            <path
+              d="M180 4C185 13 190 19 190 25C190 31 185.5 35 180 35C174.5 35 170 31 170 25C170 19 175 13 180 4Z"
+              fill="url(#rkFlame)"
+              stroke="#B45309"
+              strokeWidth="1"
+            />
+            <path
+              d="M180 13C182.5 18 184.5 21 184.5 24.5C184.5 27.5 182.5 30 180 30C177.5 30 175.5 27.5 175.5 24.5C175.5 21 177.5 18 180 13Z"
+              fill="#FEF9C3"
+            />
+          </g>
 
           {/* Golden Lotus Petals */}
           <path
