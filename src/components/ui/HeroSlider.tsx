@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X, Users } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Landmark } from "lucide-react";
 import type { SupportedLanguage } from "@/lib/config";
 
 interface SlideItem {
@@ -78,32 +78,23 @@ export function HeroSlider({
   return (
     <>
       <div
-        className="relative"
+        className="relative py-3 px-2"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        {/* Outer Left / Right Navigation Buttons (Outside the Card) */}
-        <button
-          type="button"
-          onClick={prev}
-          aria-label="Previous slide"
-          className="absolute left-2 sm:-left-5 top-[38%] -translate-y-1/2 z-20 w-9 h-9 rounded-lg border border-slate-200 bg-white/95 hover:bg-white text-[#0f294a] shadow-md flex items-center justify-center transition-transform hover:scale-105"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
+        {/* Decorative Navy & Saffron Layered Backdrop Shapes */}
+        <div
+          aria-hidden="true"
+          className="absolute -inset-1 rounded-[2rem] bg-[#0f294a] -rotate-2 translate-x-2 -translate-y-1 opacity-90"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -inset-1 rounded-[2rem] bg-amber-500 rotate-2 -translate-x-1 translate-y-1 opacity-90"
+        />
 
-        <button
-          type="button"
-          onClick={next}
-          aria-label="Next slide"
-          className="absolute right-2 sm:-right-5 top-[38%] -translate-y-1/2 z-20 w-9 h-9 rounded-lg border border-slate-200 bg-white/95 hover:bg-white text-[#0f294a] shadow-md flex items-center justify-center transition-transform hover:scale-105"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-
-        {/* Full-Width Card Container */}
-        <div className="rounded-3xl border border-amber-200/80 shadow-2xl bg-white overflow-hidden">
-          {/* Full-Width Main Image Stage */}
+        {/* Main Full-Bleed Carousel Card */}
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-[#0f294a] border border-white/40">
+          {/* Image Stage */}
           <div
             onClick={() => setLightboxOpen(true)}
             role="button"
@@ -112,17 +103,17 @@ export function HeroSlider({
               if (e.key === "Enter" || e.key === " ") setLightboxOpen(true);
             }}
             aria-label={`View ${caption}`}
-            className="relative w-full aspect-[4/3] bg-[#0f294a] overflow-hidden cursor-pointer"
+            className="relative w-full aspect-[4/3] sm:aspect-[5/4] overflow-hidden cursor-pointer"
           >
             {HERO_SLIDES.map((slide, idx) => {
               const isActive = idx === active;
               return (
                 <div
                   key={slide.src}
-                  className={`absolute inset-0 transition-opacity duration-500 ease-in-out ${
+                  className={`absolute inset-0 transition-all duration-700 ease-in-out ${
                     isActive
-                      ? "opacity-100"
-                      : "opacity-0 pointer-events-none"
+                      ? "opacity-100 scale-100"
+                      : "opacity-0 scale-[1.03] pointer-events-none"
                   }`}
                 >
                   {slide.fit === "contain" && (
@@ -131,7 +122,7 @@ export function HeroSlider({
                       alt=""
                       fill
                       aria-hidden="true"
-                      className="object-cover scale-110 blur-2xl opacity-45"
+                      className="object-cover scale-110 blur-2xl opacity-50"
                     />
                   )}
                   <Image
@@ -142,52 +133,72 @@ export function HeroSlider({
                     className={
                       slide.fit === "cover"
                         ? "object-cover"
-                        : "object-contain p-1.5"
+                        : "object-contain p-2 pb-16"
                     }
                   />
                 </div>
               );
             })}
-          </div>
 
-          {/* Centered Thumbnail Row */}
-          <div className="px-4 py-3 flex items-center justify-center gap-2 bg-white">
-            {HERO_SLIDES.map((slide, idx) => {
-              const isActive = idx === active;
-              return (
-                <button
-                  key={slide.src}
-                  type="button"
-                  onClick={() => setActive(idx)}
-                  aria-label={`Select slide ${idx + 1}`}
-                  className={`relative w-14 h-10 sm:w-16 sm:h-11 rounded-md overflow-hidden transition-all ${
-                    isActive
-                      ? "ring-2 ring-[#0f294a] ring-offset-2 opacity-100"
-                      : "opacity-55 hover:opacity-90 border border-slate-200"
-                  }`}
-                >
-                  <Image
-                    src={slide.src}
-                    alt={`Thumbnail ${idx + 1}`}
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                </button>
-              );
-            })}
-          </div>
+            {/* Circular White Left / Right Arrows */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                prev();
+              }}
+              aria-label="Previous slide"
+              className="absolute left-3 top-[44%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-white text-[#0f294a] shadow-lg flex items-center justify-center transition-transform hover:scale-105"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
 
-          {/* Organization Identity Footer Bar */}
-          <div className="p-4 sm:p-5 bg-white border-t border-amber-100 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <Users className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-bold text-[#0f294a] leading-snug">
-                {fullName}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                next();
+              }}
+              aria-label="Next slide"
+              className="absolute right-3 top-[44%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-white text-[#0f294a] shadow-lg flex items-center justify-center transition-transform hover:scale-105"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+
+            {/* Integrated Dark Bottom Overlay Bar + Pill Dots */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-slate-950/95 via-slate-950/85 to-slate-950/60 backdrop-blur-[2px] px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-white/10 text-amber-300 flex items-center justify-center shrink-0">
+                  <Landmark className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-white truncate">
+                    {fullName}
+                  </div>
+                  <div className="text-[11px] text-slate-300 truncate">
+                    {location}
+                  </div>
+                </div>
               </div>
-              <div className="text-xs text-slate-600 mt-0.5">{location}</div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                {HERO_SLIDES.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActive(idx)}
+                    aria-label={`Slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === active
+                        ? "w-6 bg-amber-500"
+                        : "w-2 bg-white/45 hover:bg-white/80"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
