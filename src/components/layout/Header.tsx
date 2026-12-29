@@ -34,14 +34,10 @@ export function Header() {
         <div className="flex items-center justify-between h-18 sm:h-22 gap-4">
           <Link
             href="/"
-            className="relative flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E98A08] rounded-xl"
+            className="flex items-center shrink-0 group"
             onClick={() => setMobileOpen(false)}
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-3 inset-y-1 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,181,46,0.24),transparent_72%)] blur-xs transition-opacity duration-300 group-hover:opacity-100 opacity-80"
-            />
-            <div className="animate-logo-float relative h-16 w-52 sm:h-20 sm:w-64 shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <div className="relative h-16 w-52 sm:h-20 sm:w-64 shrink-0 transition-transform duration-200 group-hover:scale-[1.02]">
               <Image
                 src="/images/rishikunj-wordmark.png"
                 alt={t.brand.fullName}
