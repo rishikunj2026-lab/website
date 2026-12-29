@@ -31,20 +31,20 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#142C4C]/10 shadow-[0_2px_16px_-6px_rgba(20,44,76,0.08)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
+        <div className="flex items-center justify-between h-18 sm:h-22 gap-4">
           <Link
             href="/"
             className="flex items-center shrink-0 group"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="relative h-14 w-44 sm:h-16 sm:w-56 shrink-0 transition-transform duration-200 group-hover:scale-[1.02]">
+            <div className="relative h-16 w-52 sm:h-20 sm:w-64 shrink-0 transition-transform duration-200 group-hover:scale-[1.02]">
               <Image
                 src="/images/rishikunj-wordmark.png"
                 alt={t.brand.fullName}
                 fill
-                sizes="224px"
+                sizes="256px"
                 priority
-                className="object-contain object-left"
+                className="object-contain object-left scale-110 origin-left"
               />
             </div>
           </Link>
