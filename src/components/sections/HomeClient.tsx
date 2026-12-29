@@ -21,6 +21,7 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { HeroSlider } from "@/components/ui/HeroSlider";
 import type { ActivityItem, GalleryItem } from "@/types";
 import { ORG_CONFIG } from "@/lib/config";
 
@@ -177,30 +178,11 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="relative rounded-3xl overflow-hidden border border-amber-200/90 shadow-2xl bg-white">
-                  <div className="relative aspect-square w-full bg-[#0f294a]">
-                    <Image
-                      src="/images/rishikunj-hero.jpg"
-                      alt="सेवाश्री श्री ऋषिकुंज शिक्षा एवं समाज सेवा समिति, संदला"
-                      fill
-                      priority
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-4 sm:p-5 bg-white border-t border-amber-100 flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                      <Users className="w-5 h-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-bold text-[#0f294a] leading-snug">
-                        {t.brand.fullName}
-                      </div>
-                      <div className="text-xs text-slate-600 mt-0.5">
-                        {ORG_CONFIG.location[lang]}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <HeroSlider
+                  lang={lang}
+                  fullName={t.brand.fullName}
+                  location={ORG_CONFIG.location[lang]}
+                />
               </div>
             </div>
           </div>
