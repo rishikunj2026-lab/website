@@ -61,15 +61,15 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
             fill
             priority
             aria-hidden="true"
-            className="object-cover object-left sm:object-center opacity-40"
+            className="object-cover object-left sm:object-center opacity-65"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,249,237,0.55),rgba(255,249,237,0.92)_55%,rgba(255,255,255,0.72))]"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,249,237,0.72),rgba(255,249,237,0.45)_65%,rgba(255,249,237,0.28))]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#FFF9ED]/45 via-transparent to-[#FFF9ED]/75"
+            className="absolute inset-0 bg-gradient-to-b from-[#FFF9ED]/25 via-transparent to-[#FFF9ED]/55"
           />
           {/* Minimal Saffron Organic Accent */}
           <div
