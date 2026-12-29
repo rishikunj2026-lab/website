@@ -51,18 +51,22 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-[#fdfaf3] border-b border-amber-100">
-          {/* Subtle Hero Banner Background */}
+          {/* Hero Banner Background with Temple (left) & Foliage (right) visible */}
           <Image
             src="/images/hero-banner.jpg"
             alt=""
             fill
             priority
             aria-hidden="true"
-            className="object-cover object-center opacity-30"
+            className="object-cover object-left sm:object-center opacity-55"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#fdfaf3]/95 via-[#fdfaf3]/85 to-[#fdfaf3]/75"
+            className="absolute inset-0 bg-gradient-to-r from-[#fdfaf3]/35 via-[#fdfaf3]/82 to-[#fdfaf3]/45"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#fdfaf3]/40 via-transparent to-[#fdfaf3]/65"
           />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
