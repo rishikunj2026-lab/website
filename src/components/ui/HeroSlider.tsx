@@ -78,21 +78,32 @@ export function HeroSlider({
   return (
     <>
       <div
-        className="rounded-3xl border border-amber-200/80 shadow-2xl bg-white/95 backdrop-blur-xs overflow-hidden"
+        className="relative"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        {/* Main Carousel Stage with Side Arrows Outside Image */}
-        <div className="p-3 sm:p-4 pb-2 flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous slide"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#0f294a] flex items-center justify-center shrink-0 transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
+        {/* Outer Left / Right Navigation Buttons (Outside the Card) */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous slide"
+          className="absolute left-2 sm:-left-5 top-[38%] -translate-y-1/2 z-20 w-9 h-9 rounded-lg border border-slate-200 bg-white/95 hover:bg-white text-[#0f294a] shadow-md flex items-center justify-center transition-transform hover:scale-105"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
 
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next slide"
+          className="absolute right-2 sm:-right-5 top-[38%] -translate-y-1/2 z-20 w-9 h-9 rounded-lg border border-slate-200 bg-white/95 hover:bg-white text-[#0f294a] shadow-md flex items-center justify-center transition-transform hover:scale-105"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+
+        {/* Full-Width Card Container */}
+        <div className="rounded-3xl border border-amber-200/80 shadow-2xl bg-white overflow-hidden">
+          {/* Full-Width Main Image Stage */}
           <div
             onClick={() => setLightboxOpen(true)}
             role="button"
@@ -101,7 +112,7 @@ export function HeroSlider({
               if (e.key === "Enter" || e.key === " ") setLightboxOpen(true);
             }}
             aria-label={`View ${caption}`}
-            className="relative flex-1 aspect-[4/3] rounded-xl overflow-hidden bg-[#0f294a] cursor-pointer shadow-sm"
+            className="relative w-full aspect-[4/3] bg-[#0f294a] overflow-hidden cursor-pointer"
           >
             {HERO_SLIDES.map((slide, idx) => {
               const isActive = idx === active;
@@ -139,54 +150,45 @@ export function HeroSlider({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next slide"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#0f294a] flex items-center justify-center shrink-0 transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Centered Thumbnail Row */}
-        <div className="px-4 py-2.5 flex items-center justify-center gap-2">
-          {HERO_SLIDES.map((slide, idx) => {
-            const isActive = idx === active;
-            return (
-              <button
-                key={slide.src}
-                type="button"
-                onClick={() => setActive(idx)}
-                aria-label={`Select slide ${idx + 1}`}
-                className={`relative w-14 h-10 sm:w-16 sm:h-11 rounded-md overflow-hidden transition-all ${
-                  isActive
-                    ? "ring-2 ring-[#0f294a] ring-offset-2 opacity-100"
-                    : "opacity-55 hover:opacity-90 border border-slate-200"
-                }`}
-              >
-                <Image
-                  src={slide.src}
-                  alt={`Thumbnail ${idx + 1}`}
-                  fill
-                  sizes="80px"
-                  className="object-cover"
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Organization Identity Footer Bar */}
-        <div className="p-4 sm:p-5 bg-white border-t border-amber-100 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-            <Users className="w-5 h-5" />
+          {/* Centered Thumbnail Row */}
+          <div className="px-4 py-3 flex items-center justify-center gap-2 bg-white">
+            {HERO_SLIDES.map((slide, idx) => {
+              const isActive = idx === active;
+              return (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setActive(idx)}
+                  aria-label={`Select slide ${idx + 1}`}
+                  className={`relative w-14 h-10 sm:w-16 sm:h-11 rounded-md overflow-hidden transition-all ${
+                    isActive
+                      ? "ring-2 ring-[#0f294a] ring-offset-2 opacity-100"
+                      : "opacity-55 hover:opacity-90 border border-slate-200"
+                  }`}
+                >
+                  <Image
+                    src={slide.src}
+                    alt={`Thumbnail ${idx + 1}`}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </button>
+              );
+            })}
           </div>
-          <div className="min-w-0">
-            <div className="text-xs sm:text-sm font-bold text-[#0f294a] leading-snug">
-              {fullName}
+
+          {/* Organization Identity Footer Bar */}
+          <div className="p-4 sm:p-5 bg-white border-t border-amber-100 flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <Users className="w-5 h-5" />
             </div>
-            <div className="text-xs text-slate-600 mt-0.5">{location}</div>
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-bold text-[#0f294a] leading-snug">
+                {fullName}
+              </div>
+              <div className="text-xs text-slate-600 mt-0.5">{location}</div>
+            </div>
           </div>
         </div>
       </div>
