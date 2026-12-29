@@ -34,19 +34,27 @@ export function Header() {
         <div className="flex items-center justify-between h-18 sm:h-22 gap-4">
           <Link
             href="/"
-            className="flex items-center shrink-0 group"
+            className="relative flex items-center shrink-0 mr-2 lg:mr-4 py-1 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E98A08] rounded-lg"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="relative h-16 w-52 sm:h-20 sm:w-64 shrink-0 transition-transform duration-200 group-hover:scale-[1.02]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-2 inset-y-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,181,46,0.16),transparent_70%)] opacity-80 transition-opacity duration-300 ease-out group-hover:opacity-100"
+            />
+            <div className="relative h-12 w-36 sm:h-14 sm:w-44 lg:h-15 lg:w-48 shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
               <Image
                 src="/images/rishikunj-wordmark.png"
                 alt={t.brand.fullName}
                 fill
-                sizes="256px"
+                sizes="(max-width: 640px) 144px, (max-width: 1024px) 176px, 192px"
                 priority
-                className="object-contain object-left scale-110 origin-left"
+                className="object-contain object-center"
               />
             </div>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#E98A08] to-transparent opacity-0 scale-x-0 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-x-100"
+            />
           </Link>
 
           <nav
