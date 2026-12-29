@@ -19,6 +19,10 @@ const devanagari = Noto_Sans_Devanagari({
 
 export const metadata: Metadata = {
   metadataBase: new URL(ORG_CONFIG.siteUrl),
+  icons: {
+    icon: "/images/rishikunj-logo.png",
+    apple: "/images/rishikunj-logo.png",
+  },
   title: {
     default: "Rishikunj | Social Welfare & Community Development — Sandla, MP",
     template: "%s | Rishikunj",
