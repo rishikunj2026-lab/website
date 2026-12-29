@@ -91,38 +91,6 @@ export function HeroSlider({
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        {/* Layered Organic Decorative Curves Behind Carousel */}
-        <svg
-          viewBox="0 0 600 440"
-          fill="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-4 sm:-inset-7 w-[calc(100%+2rem)] sm:w-[calc(100%+3.5rem)] h-[calc(100%+2rem)] sm:h-[calc(100%+3.5rem)] -z-0"
-        >
-          {/* Soft Cream Organic Aura */}
-          <path
-            d="M72 48C175 -12 420 -8 525 56C602 103 605 268 548 358C488 452 178 446 66 382C-22 332 -16 99 72 48Z"
-            fill="#FFF9ED"
-            fillOpacity="0.85"
-          />
-          {/* Deep Navy Organic Curve (Top-Right Accent) */}
-          <path
-            d="M320 14C448 -6 568 42 586 154C602 252 562 356 474 398C524 316 534 156 452 78C406 34 360 22 320 14Z"
-            fill="#142C4C"
-            fillOpacity="0.92"
-          />
-          {/* Warm Saffron & Golden Organic Ribbon */}
-          <path
-            d="M210 26C338 -2 486 30 524 140C558 238 518 378 398 418C290 454 128 420 68 354C166 398 364 402 442 322C504 258 494 128 414 66C358 22 276 22 210 26Z"
-            fill="#E98A08"
-            fillOpacity="0.88"
-          />
-          <path
-            d="M44 128C22 204 34 328 118 390C68 320 60 208 86 122C102 68 156 38 220 26C136 28 66 64 44 128Z"
-            fill="#F5B52E"
-            fillOpacity="0.45"
-          />
-        </svg>
-
         {/* Main Premium Carousel Card */}
         <div className="relative z-10 rounded-[32px] overflow-hidden border border-[#F5B52E]/55 shadow-[0_24px_60px_-15px_rgba(20,44,76,0.28)] bg-[#142C4C]">
           {/* Upper Landscape 16:9 Image Viewport */}
