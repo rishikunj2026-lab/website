@@ -34,21 +34,18 @@ export function Header() {
         <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
           <Link
             href="/"
-            className="flex items-center gap-3 min-w-0 group"
+            className="flex items-center shrink-0 group"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="relative h-11 w-32 sm:h-14 sm:w-40 shrink-0 transition-transform duration-200 group-hover:scale-[1.02]">
+            <div className="relative h-14 w-44 sm:h-16 sm:w-56 shrink-0 transition-transform duration-200 group-hover:scale-[1.02]">
               <Image
                 src="/images/rishikunj-wordmark.png"
                 alt={t.brand.fullName}
                 fill
-                sizes="160px"
+                sizes="224px"
                 priority
                 className="object-contain object-left"
               />
-            </div>
-            <div className="hidden xl:block text-[11px] text-[#667085] font-medium truncate border-l border-slate-200 pl-3">
-              {t.brand.shortLocation}
             </div>
           </Link>
 
