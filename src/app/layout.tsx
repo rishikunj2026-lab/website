@@ -46,9 +46,9 @@ export const metadata: Metadata = {
       "Community development, voluntary blood donation awareness, rural upliftment, environmental protection, and animal welfare in Sandla, District Dhar, Madhya Pradesh.",
     images: [
       {
-        url: "/images/hero-community.svg",
+        url: "/images/rishikunj-hero.jpg",
         width: 1200,
-        height: 630,
+        height: 1200,
         alt: "Rishikunj Social Service Organization",
       },
     ],

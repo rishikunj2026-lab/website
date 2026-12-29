@@ -49,11 +49,11 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-white border-b border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <section className="bg-gradient-to-b from-white via-amber-50/25 to-slate-50 border-b border-slate-200/80">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-semibold">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-semibold shadow-2xs">
                   <MapPin className="w-3.5 h-3.5 text-amber-600" />
                   <span>{t.home.heroBadge}</span>
                 </div>
@@ -75,26 +75,27 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
-                    href="/blood-donation"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold transition-colors"
+                    href="/activities"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-amber-50 text-[#0f294a] border border-slate-300 hover:border-amber-300 font-semibold shadow-2xs transition-colors"
                   >
-                    <Droplets className="w-4 h-4 text-red-600" />
-                    <span>{t.home.heroSecondaryCta}</span>
+                    <span>{t.nav.activities}</span>
+                    <ArrowRight className="w-4 h-4 text-amber-600" />
                   </Link>
                 </div>
               </div>
 
               <div className="lg:col-span-5">
-                <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#0f294a]">
-                  <Image
-                    src="/images/hero-community.svg"
-                    alt="Rishikunj community welfare illustration"
-                    width={800}
-                    height={520}
-                    priority
-                    className="w-full h-auto object-cover"
-                  />
-                  <div className="p-5 bg-white border-t border-slate-200">
+                <div className="relative rounded-2xl overflow-hidden border border-amber-200/80 shadow-xl bg-white">
+                  <div className="relative aspect-square w-full bg-[#0f294a]">
+                    <Image
+                      src="/images/rishikunj-hero.jpg"
+                      alt="Rishikunj — Formerly Rishidhara Seva Sansthan"
+                      fill
+                      priority
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-5 bg-white border-t border-amber-100">
                     <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
                       {t.brand.previousNameLabel}: {t.brand.previousName}
                     </div>

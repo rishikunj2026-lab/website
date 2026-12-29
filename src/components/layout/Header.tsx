@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Droplets } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { RishikunjLogo } from "@/components/ui/RishikunjLogo";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
@@ -69,14 +69,6 @@ export function Header() {
 
           <div className="flex items-center gap-2.5 sm:gap-3">
             <LanguageSwitcher />
-
-            <Link
-              href="/blood-donation"
-              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
-            >
-              <Droplets className="w-4 h-4" />
-              <span>{t.nav.donateBloodCta}</span>
-            </Link>
 
             <button
               type="button"
