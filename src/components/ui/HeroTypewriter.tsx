@@ -22,10 +22,10 @@ export function HeroTypewriter({ lang, subtitle }: HeroTypewriterProps) {
   const titleConfig = useMemo(() => {
     if (lang === "hi") {
       return {
-        before: "संवेदनशील सेवा और ",
-        highlight: "सशक्त समाज",
-        after: " का संकल्प",
-        underlineWidth: "220",
+        before: "शिक्षित समाज, ",
+        highlight: "संस्कारित पीढ़ी",
+        after: " और समृद्ध राष्ट्र का निर्माण।",
+        underlineWidth: "250",
       };
     }
     return {
