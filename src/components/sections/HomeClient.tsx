@@ -78,13 +78,15 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
           />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              <div className="lg:col-span-6 space-y-5">
-                <HeroTypewriter
-                  key={lang}
-                  lang={lang}
-                  subtitle={t.home.heroSubtitle}
-                />
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+                <div className="space-y-5">
+                  <HeroTypewriter
+                    key={lang}
+                    lang={lang}
+                    subtitle={t.home.heroSubtitle}
+                  />
+                </div>
 
                 <div className="animate-hero-enter-delay-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
                   <Link
