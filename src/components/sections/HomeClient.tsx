@@ -23,7 +23,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { HeroSlider } from "@/components/ui/HeroSlider";
-import { HeroTypewriter } from "@/components/ui/HeroTypewriter";
+import { HeroTypewriter, TypewriterText } from "@/components/ui/HeroTypewriter";
 import type { ActivityItem, GalleryItem } from "@/types";
 import { ORG_CONFIG } from "@/lib/config";
 
@@ -156,10 +156,20 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                       </div>
                       <div className="min-w-0">
                         <div className="text-sm sm:text-[15px] font-extrabold text-[#142C4C] group-hover:text-[#E98A08] transition-colors">
-                          {title}
+                          <TypewriterText
+                            key={`card-title-${lang}-${title}`}
+                            text={title}
+                            lang={lang}
+                            speedMs={55}
+                          />
                         </div>
                         <p className="text-xs text-[#667085] leading-snug mt-0.5 truncate">
-                          {sub}
+                          <TypewriterText
+                            key={`card-sub-${lang}-${title}`}
+                            text={sub}
+                            lang={lang}
+                            speedMs={30}
+                          />
                         </p>
                       </div>
                     </div>
