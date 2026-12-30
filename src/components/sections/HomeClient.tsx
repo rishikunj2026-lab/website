@@ -79,8 +79,8 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
           />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-6 space-y-6">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-6 space-y-4">
                 <HeroBadgeTypewriter
                   key={`badge-${lang}`}
                   lang={lang}
@@ -111,7 +111,7 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                 </div>
 
                 {/* 4 Official Rishikunj Pillars: 2x2 Horizontal Editorial Cards */}
-                <div className="animate-hero-enter-delay-2 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="animate-hero-enter-delay-2 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
                     {
                       icon: GraduationCap,
@@ -152,7 +152,7 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   ].map(({ icon: Icon, title, sub, iconBg }) => (
                     <div
                       key={title}
-                      className="group flex items-center gap-3.5 rounded-2xl bg-white/90 hover:bg-white border border-[#142C4C]/10 hover:border-[#E98A08]/60 px-4 py-3.5 shadow-[0_6px_20px_-10px_rgba(20,44,76,0.14)] hover:shadow-[0_12px_26px_-10px_rgba(233,138,8,0.25)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
+                      className="group flex items-center gap-3 rounded-2xl bg-white/90 hover:bg-white border border-[#142C4C]/10 hover:border-[#E98A08]/60 px-3.5 py-2.5 shadow-[0_6px_20px_-10px_rgba(20,44,76,0.14)] hover:shadow-[0_12px_26px_-10px_rgba(233,138,8,0.25)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <div
                         className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-105 ${iconBg}`}

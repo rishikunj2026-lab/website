@@ -107,7 +107,7 @@ export function HeroTypewriter({ lang, subtitle }: HeroTypewriterProps) {
 
   return (
     <>
-      <h1 className="animate-hero-enter text-3xl sm:text-5xl font-extrabold text-[#142C4C] tracking-tight leading-[1.22] min-h-[4.8rem] sm:min-h-[7.5rem]">
+      <h1 className="animate-hero-enter text-3xl sm:text-5xl font-extrabold text-[#142C4C] tracking-tight leading-[1.18] min-h-[4.5rem] sm:min-h-[6.2rem]">
         <span>{visibleBefore}</span>
         {visibleHighlight && (
           <span className="relative inline-block text-[#E98A08]">
@@ -138,7 +138,7 @@ export function HeroTypewriter({ lang, subtitle }: HeroTypewriterProps) {
         )}
       </h1>
 
-      <p className="animate-hero-enter-delay-1 text-base sm:text-[17px] text-[#667085] leading-[1.75] max-w-xl min-h-[5.5rem] sm:min-h-[5.25rem]">
+      <p className="animate-hero-enter-delay-1 text-base sm:text-[17px] text-[#667085] leading-[1.65] max-w-xl min-h-[4.2rem] sm:min-h-[3.5rem]">
         {subtitleSegments.slice(0, subtitleCount).join("")}
         {titleDone && !subtitleDone && (
           <span
