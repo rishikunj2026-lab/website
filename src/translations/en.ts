@@ -41,7 +41,7 @@ export const en = {
     "rural-development": "Rural Development",
   },
   home: {
-    heroBadge: "Sandla, Tehsil Badnawar, District Dhar • Madhya Pradesh",
+    heroBadge: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla",
     heroTitle: "Compassionate Service for Stronger Communities",
     heroSubtitle:
       "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla (Rishikunj) is a grassroots social service organization dedicated to voluntary blood donation, rural development, environmental protection, animal welfare, and social awareness in Madhya Pradesh.",
