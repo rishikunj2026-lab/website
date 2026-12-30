@@ -24,6 +24,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { HeroSlider } from "@/components/ui/HeroSlider";
 import { HeroTypewriter } from "@/components/ui/HeroTypewriter";
+import { HeroBadgeTypewriter } from "@/components/ui/HeroBadgeTypewriter";
 import type { ActivityItem, GalleryItem } from "@/types";
 import { ORG_CONFIG } from "@/lib/config";
 
@@ -80,10 +81,11 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-6 space-y-6">
-                <div className="animate-hero-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E98A08]/40 text-[#142C4C] text-xs font-semibold shadow-[0_2px_10px_-3px_rgba(233,138,8,0.18)] backdrop-blur-xs">
-                  <MapPin className="w-3.5 h-3.5 text-[#E98A08] shrink-0" />
-                  <span>{t.home.heroBadge}</span>
-                </div>
+                <HeroBadgeTypewriter
+                  key={`badge-${lang}`}
+                  lang={lang}
+                  text={t.home.heroBadge}
+                />
 
                 <HeroTypewriter
                   key={lang}
