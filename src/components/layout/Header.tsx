@@ -46,7 +46,7 @@ export function Header() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-2 text-sm font-semibold"
+            className="hidden lg:flex items-center gap-1 rounded-full bg-slate-100/90 border border-slate-200/80 p-1 text-sm font-semibold"
           >
             {navLinks.map((item) => {
               const active = isActive(item.href);
@@ -54,10 +54,11 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative px-3.5 py-2 rounded-lg transition-colors duration-200 after:content-[''] after:absolute after:left-3.5 after:right-3.5 after:bottom-1 after:h-[2px] after:rounded-full after:bg-[#E98A08] after:transition-transform after:duration-200 ${active
-                    ? "text-[#142C4C] bg-[#FFF9ED] after:scale-x-100"
-                    : "text-[#667085] hover:text-[#142C4C] hover:bg-slate-50/80 after:scale-x-0 hover:after:scale-x-100"
-                    }`}
+                  className={`px-4 py-2 rounded-full transition-all duration-200 ${
+                    active
+                      ? "bg-[#142C4C] text-white shadow-[0_4px_12px_-4px_rgba(20,44,76,0.45)]"
+                      : "text-[#475569] hover:text-[#142C4C] hover:bg-white/95"
+                  }`}
                 >
                   {item.label}
                 </Link>
@@ -94,10 +95,11 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${isActive(item.href)
-                  ? "bg-[#FFF9ED] text-[#142C4C] border border-[#F5B52E]/40"
-                  : "text-[#667085] hover:text-[#142C4C] hover:bg-slate-50"
-                  }`}
+                className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                  isActive(item.href)
+                    ? "bg-[#142C4C] text-white shadow-xs"
+                    : "text-[#475569] hover:text-[#142C4C] hover:bg-slate-50"
+                }`}
               >
                 {item.label}
               </Link>
