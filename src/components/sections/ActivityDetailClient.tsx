@@ -2,10 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, Calendar, MapPin } from "lucide-react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { RishikunjImage } from "@/components/ui/RishikunjImage";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import type { ActivityItem } from "@/types";
 
@@ -18,10 +16,7 @@ export function ActivityDetailClient({ activity }: { activity: ActivityItem }) {
     lang === "hi" ? activity.descriptionHi : activity.descriptionEn;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <Header />
-
-      <main className="flex-1 py-10 sm:py-14">
+    <main className="flex-1 py-10 sm:py-14">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <Link
             href="/activities"
@@ -33,7 +28,7 @@ export function ActivityDetailClient({ activity }: { activity: ActivityItem }) {
 
           <article className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div className="relative h-64 sm:h-80 bg-slate-100">
-              <Image
+              <RishikunjImage
                 src={activity.imageUrl || "/images/community.svg"}
                 alt={title}
                 fill
@@ -76,7 +71,7 @@ export function ActivityDetailClient({ activity }: { activity: ActivityItem }) {
                       key={idx}
                       className="relative h-56 rounded-xl overflow-hidden border border-slate-200 bg-slate-100"
                     >
-                      <Image
+                      <RishikunjImage
                         src={src}
                         alt={`${title} - ${idx + 2}`}
                         fill
@@ -90,8 +85,5 @@ export function ActivityDetailClient({ activity }: { activity: ActivityItem }) {
           </article>
         </div>
       </main>
-
-      <Footer />
-    </div>
   );
 }

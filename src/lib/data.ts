@@ -4,33 +4,59 @@ import { GalleryImage } from "@/models/GalleryImage";
 import { DEMO_ACTIVITIES, DEMO_GALLERY } from "@/lib/demo-data";
 import type { ActivityItem, GalleryItem } from "@/types";
 
-export async function getPublicActivities(): Promise<ActivityItem[]> {
+function toFastImageUrl(
+  url: string | undefined,
+  type: "activity" | "gallery",
+  id: string,
+  index = 0
+): string {
+  if (!url) return "";
+  if (url.startsWith("data:image/")) {
+    return index === 0
+      ? `/api/media/${type}/${id}`
+      : `/api/media/${type}/${id}?index=${index}`;
+  }
+  return url;
+}
+
+export async function getPublicActivities(limit?: number): Promise<ActivityItem[]> {
   if (!isDatabaseConfigured()) {
-    return DEMO_ACTIVITIES;
+    return limit ? DEMO_ACTIVITIES.slice(0, limit) : DEMO_ACTIVITIES;
   }
 
   try {
     await connectToDatabase();
-    const docs = await Activity.find().sort({ date: -1, createdAt: -1 }).lean();
-    if (!docs || docs.length === 0) {
-      return DEMO_ACTIVITIES;
+    let query = Activity.find()
+      .select(
+        "titleEn titleHi category date locationEn locationHi summaryEn summaryHi imageUrl isDemo"
+      )
+      .sort({ date: -1, createdAt: -1 });
+    if (limit && limit > 0) {
+      query = query.limit(limit);
     }
-    return docs.map((doc) => ({
-      _id: String(doc._id),
-      titleEn: doc.titleEn,
-      titleHi: doc.titleHi,
-      category: doc.category,
-      date: doc.date,
-      locationEn: doc.locationEn,
-      locationHi: doc.locationHi,
-      summaryEn: doc.summaryEn,
-      summaryHi: doc.summaryHi,
-      descriptionEn: doc.descriptionEn,
-      descriptionHi: doc.descriptionHi,
-      imageUrl: doc.imageUrl || "",
-      images: Array.isArray(doc.images) ? doc.images : [],
-      isDemo: Boolean(doc.isDemo),
-    }));
+    const docs = await query.lean();
+    if (!docs || docs.length === 0) {
+      return limit ? DEMO_ACTIVITIES.slice(0, limit) : DEMO_ACTIVITIES;
+    }
+    return docs.map((doc) => {
+      const id = String(doc._id);
+      return {
+        _id: id,
+        titleEn: doc.titleEn,
+        titleHi: doc.titleHi,
+        category: doc.category,
+        date: doc.date,
+        locationEn: doc.locationEn,
+        locationHi: doc.locationHi,
+        summaryEn: doc.summaryEn,
+        summaryHi: doc.summaryHi,
+        descriptionEn: "",
+        descriptionHi: "",
+        imageUrl: toFastImageUrl(doc.imageUrl, "activity", id, 0),
+        images: [],
+        isDemo: Boolean(doc.isDemo),
+      };
+    });
   } catch (err) {
     console.error("Error fetching activities:", err);
     return DEMO_ACTIVITIES;
@@ -51,8 +77,10 @@ export async function getPublicActivityById(
     await connectToDatabase();
     const doc = await Activity.findById(id).lean();
     if (!doc) return null;
+    const docId = String(doc._id);
+    const rawImages = Array.isArray(doc.images) ? doc.images : [];
     return {
-      _id: String(doc._id),
+      _id: docId,
       titleEn: doc.titleEn,
       titleHi: doc.titleHi,
       category: doc.category,
@@ -63,8 +91,10 @@ export async function getPublicActivityById(
       summaryHi: doc.summaryHi,
       descriptionEn: doc.descriptionEn,
       descriptionHi: doc.descriptionHi,
-      imageUrl: doc.imageUrl || "",
-      images: Array.isArray(doc.images) ? doc.images : [],
+      imageUrl: toFastImageUrl(doc.imageUrl, "activity", docId, 0),
+      images: rawImages.map((img, idx) =>
+        toFastImageUrl(img, "activity", docId, idx)
+      ),
       isDemo: Boolean(doc.isDemo),
     };
   } catch {
@@ -72,30 +102,35 @@ export async function getPublicActivityById(
   }
 }
 
-export async function getPublicGallery(): Promise<GalleryItem[]> {
+export async function getPublicGallery(limit?: number): Promise<GalleryItem[]> {
   if (!isDatabaseConfigured()) {
-    return DEMO_GALLERY;
+    return limit ? DEMO_GALLERY.slice(0, limit) : DEMO_GALLERY;
   }
 
   try {
     await connectToDatabase();
-    const docs = await GalleryImage.find()
-      .sort({ date: -1, createdAt: -1 })
-      .lean();
-    if (!docs || docs.length === 0) {
-      return DEMO_GALLERY;
+    let query = GalleryImage.find().sort({ date: -1, createdAt: -1 });
+    if (limit && limit > 0) {
+      query = query.limit(limit);
     }
-    return docs.map((doc) => ({
-      _id: String(doc._id),
-      titleEn: doc.titleEn,
-      titleHi: doc.titleHi,
-      captionEn: doc.captionEn || "",
-      captionHi: doc.captionHi || "",
-      category: doc.category,
-      date: doc.date,
-      imageUrl: doc.imageUrl,
-      isDemo: Boolean(doc.isDemo),
-    }));
+    const docs = await query.lean();
+    if (!docs || docs.length === 0) {
+      return limit ? DEMO_GALLERY.slice(0, limit) : DEMO_GALLERY;
+    }
+    return docs.map((doc) => {
+      const id = String(doc._id);
+      return {
+        _id: id,
+        titleEn: doc.titleEn,
+        titleHi: doc.titleHi,
+        captionEn: doc.captionEn || "",
+        captionHi: doc.captionHi || "",
+        category: doc.category,
+        date: doc.date,
+        imageUrl: toFastImageUrl(doc.imageUrl, "gallery", id, 0),
+        isDemo: Boolean(doc.isDemo),
+      };
+    });
   } catch (err) {
     console.error("Error fetching gallery:", err);
     return DEMO_GALLERY;

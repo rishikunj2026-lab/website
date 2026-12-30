@@ -2,8 +2,6 @@
 
 import React from "react";
 import { CheckCircle2, HeartPulse } from "lucide-react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { BloodDonorForm } from "@/components/forms/BloodDonorForm";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
@@ -11,10 +9,7 @@ export default function BloodDonationPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <Header />
-
-      <main className="flex-1">
+    <main className="flex-1">
         <section className="bg-[#0f294a] text-white py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">
@@ -66,8 +61,5 @@ export default function BloodDonationPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
   );
 }

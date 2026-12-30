@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getPublicGallery } from "@/lib/data";
 import { GalleryClient } from "@/components/sections/GalleryClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Photo Gallery",

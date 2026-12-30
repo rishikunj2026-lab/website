@@ -2,26 +2,25 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { Calendar, MapPin, Info } from "lucide-react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { RishikunjImage } from "@/components/ui/RishikunjImage";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ACTIVITY_CATEGORIES, type ActivityCategory } from "@/lib/validation";
 import type { ActivityItem } from "@/types";
 
 export function ActivitiesClient({
   activities,
-  initialCategory = "all",
 }: {
   activities: ActivityItem[];
-  initialCategory?: string;
 }) {
   const { lang, t } = useLanguage();
+  const searchParams = useSearchParams();
+  const paramCategory = searchParams.get("category") || "all";
   const validInitial = ACTIVITY_CATEGORIES.includes(
-    initialCategory as ActivityCategory
+    paramCategory as ActivityCategory
   )
-    ? initialCategory
+    ? paramCategory
     : "all";
   const [selectedCategory, setSelectedCategory] = useState<string>(validInitial);
 
@@ -33,49 +32,49 @@ export function ActivitiesClient({
   const hasDemo = filtered.some((a) => a.isDemo);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <Header />
+    <main className="flex-1">
+        <section className="bg-[#0f294a] text-white py-10 sm:py-12 border-b-4 border-[#E98A08]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">
+                {t.activitiesPage.pageTitle}
+              </h1>
+              <p className="text-slate-300 max-w-2xl">
+                {t.activitiesPage.pageSubtitle}
+              </p>
+            </div>
 
-      <main className="flex-1">
-        <section className="bg-[#0f294a] text-white py-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">
-              {t.activitiesPage.pageTitle}
-            </h1>
-            <p className="text-slate-300 max-w-2xl">
-              {t.activitiesPage.pageSubtitle}
-            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("all")}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                  selectedCategory === "all"
+                    ? "bg-[#E98A08] text-white shadow-sm"
+                    : "bg-white/10 border border-white/20 text-slate-100 hover:bg-white/20"
+                }`}
+              >
+                {t.common.all}
+              </button>
+              {ACTIVITY_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                    selectedCategory === cat
+                      ? "bg-[#E98A08] text-white shadow-sm"
+                      : "bg-white/10 border border-white/20 text-slate-100 hover:bg-white/20"
+                  }`}
+                >
+                  {t.categories[cat]}
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory("all")}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
-                selectedCategory === "all"
-                  ? "bg-[#0f294a] text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-              }`}
-            >
-              {t.common.all}
-            </button>
-            {ACTIVITY_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
-                  selectedCategory === cat
-                    ? "bg-[#0f294a] text-white"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                {t.categories[cat]}
-              </button>
-            ))}
-          </div>
+        <section className="py-10 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
           {hasDemo && (
             <div className="flex items-start gap-2.5 rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs sm:text-sm text-amber-900">
@@ -97,7 +96,7 @@ export function ActivitiesClient({
                   className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
                 >
                   <div className="relative h-48 bg-slate-100 overflow-hidden">
-                    <Image
+                    <RishikunjImage
                       src={act.imageUrl || "/images/community.svg"}
                       alt={lang === "hi" ? act.titleHi : act.titleEn}
                       fill
@@ -138,8 +137,5 @@ export function ActivitiesClient({
           )}
         </section>
       </main>
-
-      <Footer />
-    </div>
   );
 }

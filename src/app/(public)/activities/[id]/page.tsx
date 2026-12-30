@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getPublicActivityById } from "@/lib/data";
 import { ActivityDetailClient } from "@/components/sections/ActivityDetailClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ActivityDetailPage({
   params,

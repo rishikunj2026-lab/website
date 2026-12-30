@@ -54,6 +54,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
                   className={`px-4 py-2 rounded-full transition-all duration-200 ${
                     active
                       ? "bg-[#142C4C] text-white shadow-[0_4px_12px_-4px_rgba(20,44,76,0.45)]"
@@ -104,13 +105,6 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#667085] hover:text-[#142C4C] hover:bg-slate-50"
-            >
-              {t.nav.admin}
-            </Link>
           </nav>
         )}
       </div>

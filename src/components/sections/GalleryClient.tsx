@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { X, Calendar } from "lucide-react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { RishikunjImage } from "@/components/ui/RishikunjImage";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ACTIVITY_CATEGORIES } from "@/lib/validation";
 import type { GalleryItem } from "@/types";
@@ -20,49 +19,50 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
       : items.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <Header />
-
+    <>
       <main className="flex-1">
-        <section className="bg-[#0f294a] text-white py-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">
-              {t.galleryPage.pageTitle}
-            </h1>
-            <p className="text-slate-300 max-w-2xl">
-              {t.galleryPage.pageSubtitle}
-            </p>
+        <section className="bg-[#0f294a] text-white py-10 sm:py-12 border-b-4 border-[#E98A08]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">
+                {t.galleryPage.pageTitle}
+              </h1>
+              <p className="text-slate-300 max-w-2xl">
+                {t.galleryPage.pageSubtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("all")}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                  selectedCategory === "all"
+                    ? "bg-[#E98A08] text-white shadow-sm"
+                    : "bg-white/10 border border-white/20 text-slate-100 hover:bg-white/20"
+                }`}
+              >
+                {t.common.all}
+              </button>
+              {ACTIVITY_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                    selectedCategory === cat
+                      ? "bg-[#E98A08] text-white shadow-sm"
+                      : "bg-white/10 border border-white/20 text-slate-100 hover:bg-white/20"
+                  }`}
+                >
+                  {t.categories[cat]}
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory("all")}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
-                selectedCategory === "all"
-                  ? "bg-[#0f294a] text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-              }`}
-            >
-              {t.common.all}
-            </button>
-            {ACTIVITY_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
-                  selectedCategory === cat
-                    ? "bg-[#0f294a] text-white"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                {t.categories[cat]}
-              </button>
-            ))}
-          </div>
+        <section className="py-10 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
           {filtered.length === 0 ? (
             <div className="rounded-2xl bg-white border border-dashed border-slate-300 p-12 text-center text-slate-500">
@@ -81,7 +81,7 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
                     className="text-left group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
                   >
                     <div className="relative h-56 w-full bg-slate-100 overflow-hidden">
-                      <Image
+                      <RishikunjImage
                         src={item.imageUrl}
                         alt={title}
                         fill
@@ -166,7 +166,6 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
         </div>
       )}
 
-      <Footer />
-    </div>
+    </>
   );
 }

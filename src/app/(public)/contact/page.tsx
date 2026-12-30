@@ -2,8 +2,6 @@
 
 import React from "react";
 import { MapPin, Phone, Mail, ShieldCheck } from "lucide-react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ORG_CONFIG } from "@/lib/config";
@@ -12,10 +10,7 @@ export default function ContactPage() {
   const { lang, t } = useLanguage();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <Header />
-
-      <main className="flex-1">
+    <main className="flex-1">
         <section className="bg-[#0f294a] text-white py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">
@@ -53,9 +48,12 @@ export default function ContactPage() {
                     <div className="font-semibold text-[#0f294a]">
                       {t.contactPage.phoneLabel}
                     </div>
-                    <div className="text-slate-500">
-                      {ORG_CONFIG.contact.phonePlaceholder}
-                    </div>
+                    <a
+                      href={ORG_CONFIG.contact.phoneHref}
+                      className="text-slate-600 hover:text-[#0f294a] transition-colors"
+                    >
+                      {ORG_CONFIG.contact.phone}
+                    </a>
                   </div>
                 </div>
 
@@ -65,9 +63,12 @@ export default function ContactPage() {
                     <div className="font-semibold text-[#0f294a]">
                       {t.contactPage.emailLabel}
                     </div>
-                    <div className="text-slate-500 break-all">
-                      {ORG_CONFIG.contact.emailPlaceholder}
-                    </div>
+                    <a
+                      href={ORG_CONFIG.contact.emailHref}
+                      className="text-slate-600 hover:text-[#0f294a] transition-colors break-all"
+                    >
+                      {ORG_CONFIG.contact.email}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -87,8 +88,5 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
   );
 }

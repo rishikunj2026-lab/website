@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { RishikunjLogo } from "@/components/ui/RishikunjLogo";
+import { RishikunjLoader } from "@/components/ui/RishikunjLoader";
 import { ACTIVITY_CATEGORIES, type ActivityCategory } from "@/lib/validation";
 import type {
   ActivityItem,
@@ -54,7 +55,7 @@ interface DashboardResponse {
 const emptyActivityForm = {
   titleEn: "",
   titleHi: "",
-  category: "community-development" as ActivityCategory,
+  category: "blood-donation" as ActivityCategory,
   date: new Date().toISOString().split("T")[0],
   locationEn: "Sandla, Tehsil Badnawar, Dist. Dhar",
   locationHi: "संदला, तहसील बदनावर, जिला धार",
@@ -72,7 +73,7 @@ const emptyGalleryForm = {
   titleHi: "",
   captionEn: "",
   captionHi: "",
-  category: "community-development" as ActivityCategory,
+  category: "blood-donation" as ActivityCategory,
   date: new Date().toISOString().split("T")[0],
   imageUrl: "",
   isDemo: false,
@@ -398,8 +399,8 @@ export function AdminDashboardClient({
         )}
 
         {loading ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-            Loading dashboard...
+          <div className="bg-white rounded-2xl border border-slate-200 p-10 flex items-center justify-center">
+            <RishikunjLoader size="md" />
           </div>
         ) : (
           <>

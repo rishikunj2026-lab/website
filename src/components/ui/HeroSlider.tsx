@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X, Landmark } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { RishikunjImage } from "@/components/ui/RishikunjImage";
 import type { SupportedLanguage } from "@/lib/config";
 
 interface SlideItem {
@@ -13,23 +14,23 @@ interface SlideItem {
 
 const HERO_SLIDES: SlideItem[] = [
   {
-    src: "/images/slides/slide-1.jpg",
+    src: "/images/slides/banner-1.jpg",
     titleHi: "हमारा संकल्प — शिक्षा, सुरक्षा, गोसेवा एवं संस्कृति",
     titleEn: "Our Resolve — Education, Protection, Gau Seva & Culture",
   },
   {
-    src: "/images/slides/slide-2.jpg",
+    src: "/images/slides/banner-2.jpg",
     titleHi: "प्रत्येक शनिवार व रविवार — शास्त्र की सनातन कक्षाएँ",
     titleEn: "Every Saturday & Sunday — Shastra Sanatan Classes",
   },
   {
-    src: "/images/slides/slide-3.jpg",
+    src: "/images/slides/banner-3.jpg",
     titleHi: "हमारे उद्देश्य एवं ऑनलाइन सनातनी कक्षा",
     titleEn: "Our Objectives & Weekend Sanatan Classes",
   },
   {
-    src: "/images/slides/slide-4.jpg",
-    titleHi: "सेवाश्री श्री ऋषिकुंज शिक्षा एवं समाज सेवा समिति, संदला",
+    src: "/images/slides/banner-4.jpg",
+    titleHi: "सेवाश्री श्री ऋषिकुञ्ज शिक्षा एवं समाज सेवा समिति, संदला",
     titleEn: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla",
   },
 ];
@@ -82,93 +83,94 @@ export function HeroSlider({
   return (
     <>
       <div
-        className="relative w-full max-w-full"
+        className="relative w-full h-full max-w-full flex flex-col"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        {/* Left / Right Circular Navigation Arrows on Outer Card Border */}
-        <button
-          type="button"
-          onClick={prev}
-          aria-label="Previous slide"
-          className="absolute left-1 sm:-left-5 top-[42%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-[#E98A08] text-[#142C4C] hover:text-white border border-[#F5B52E]/50 shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
+        {/* Main Premium Carousel Card — Stretches to Match Left Column Height */}
+        <div className="relative z-10 flex-1 flex flex-col rounded-[22px] sm:rounded-[32px] overflow-visible border border-[#F5B52E]/55 shadow-[0_24px_60px_-15px_rgba(20,44,76,0.28)] bg-[#142C4C]">
+          {/* Exact 16:9 Image Viewport Wrapper (Arrows stay centered on image across all screens) */}
+          <div className="relative w-full aspect-video shrink-0">
+            {/* Left / Right Circular Navigation Arrows */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                prev();
+              }}
+              aria-label="Previous slide"
+              className="absolute left-2 sm:left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-[#E98A08] text-[#142C4C] hover:text-white border border-[#F5B52E]/50 shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+            >
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
 
-        <button
-          type="button"
-          onClick={next}
-          aria-label="Next slide"
-          className="absolute right-1 sm:-right-5 top-[42%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-[#E98A08] text-[#142C4C] hover:text-white border border-[#F5B52E]/50 shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                next();
+              }}
+              aria-label="Next slide"
+              className="absolute right-2 sm:right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-[#E98A08] text-[#142C4C] hover:text-white border border-[#F5B52E]/50 shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+            >
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
 
-        {/* Main Premium Carousel Card */}
-        <div className="relative z-10 rounded-[32px] overflow-hidden border border-[#F5B52E]/55 shadow-[0_24px_60px_-15px_rgba(20,44,76,0.28)] bg-[#142C4C]">
-          {/* Upper Image Viewport — Fits Full Content Without Cropping */}
-          <div
-            onClick={() => setLightboxOpen(true)}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") setLightboxOpen(true);
-            }}
-            aria-label={`View ${caption}`}
-            className="group relative w-full h-[300px] sm:h-[380px] lg:h-[420px] overflow-hidden cursor-pointer bg-[#142C4C]"
-          >
-            {HERO_SLIDES.map((slide, idx) => {
-              const isActive = idx === active;
-              return (
-                <div
-                  key={slide.src}
-                  className={`absolute inset-0 transition-all duration-700 ease-out ${
-                    isActive
-                      ? "opacity-100 scale-100"
-                      : "opacity-0 scale-[1.03] pointer-events-none"
-                  }`}
-                >
-                  <Image
-                    src={slide.src}
-                    alt=""
-                    fill
-                    aria-hidden="true"
-                    className="object-cover scale-110 blur-2xl opacity-45"
-                  />
-                  <Image
-                    src={slide.src}
-                    alt={lang === "hi" ? slide.titleHi : slide.titleEn}
-                    fill
-                    priority={idx === 0}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-contain p-1.5 transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                </div>
-              );
-            })}
+            <div
+              onClick={() => setLightboxOpen(true)}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") setLightboxOpen(true);
+              }}
+              aria-label={`View ${caption}`}
+              className="group relative w-full h-full overflow-hidden rounded-t-[21px] sm:rounded-t-[31px] cursor-pointer bg-[#142C4C] touch-pan-y"
+            >
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === active;
+                const isAdjacent =
+                  idx === (active + 1) % HERO_SLIDES.length ||
+                  idx === (active - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+                if (!isActive && !isAdjacent) return null;
+                return (
+                  <div
+                    key={slide.src}
+                    className={`absolute inset-0 transition-opacity duration-500 ease-out will-change-[opacity] ${
+                      isActive
+                        ? "opacity-100 z-10"
+                        : "opacity-0 z-0 pointer-events-none"
+                    }`}
+                  >
+                    <RishikunjImage
+                      src={slide.src}
+                      alt={lang === "hi" ? slide.titleHi : slide.titleEn}
+                      fill
+                      priority={idx === 0}
+                      loading="eager"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-contain object-center"
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {/* Bottom Navy-to-Dark Information Bar */}
-          <div className="bg-gradient-to-r from-[#142C4C] via-[#132238] to-[#171A17] px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-4 border-t border-white/10">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 text-[#F5B52E] flex items-center justify-center shrink-0">
-                <Landmark className="w-4 h-4" />
+          <div className="flex-1 rounded-b-[21px] sm:rounded-b-[31px] bg-gradient-to-r from-[#0B1F38] via-[#142C4C] to-[#171A17] px-4 py-4 sm:px-6 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-t border-[#F5B52E]/35">
+            <div className="min-w-0">
+              <div className="text-sm sm:text-base font-extrabold text-[#FFE7A0] leading-snug tracking-tight">
+                {fullName}
               </div>
-              <div className="min-w-0">
-                <div className="text-xs sm:text-sm font-bold text-white leading-snug truncate">
-                  {fullName}
-                </div>
-                <div className="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5">
-                  {location}
-                </div>
+              <div className="text-xs sm:text-sm text-slate-200/90 mt-1 font-medium">
+                {location}
               </div>
             </div>
 
             {/* Pagination Indicators */}
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
               {HERO_SLIDES.map((_, idx) => {
                 const isActive = idx === active;
                 return (
@@ -215,7 +217,7 @@ export function HeroSlider({
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="relative h-[75vh] bg-[#171A17]">
+            <div className="relative h-[52vh] sm:h-[75vh] bg-[#171A17]">
               <Image
                 src={current.src}
                 alt={caption}

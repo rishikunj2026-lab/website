@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
 import { GalleryImage } from "@/models/GalleryImage";
@@ -27,6 +28,8 @@ export async function DELETE(
     if (!deleted) {
       return NextResponse.json({ error: "Image not found." }, { status: 404 });
     }
+    revalidatePath("/");
+    revalidatePath("/gallery");
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("DELETE /api/admin/gallery/[id] error:", err);

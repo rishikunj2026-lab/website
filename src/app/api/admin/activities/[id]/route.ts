@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
 import { Activity } from "@/models/Activity";
@@ -44,6 +45,9 @@ export async function PUT(
     if (!updated) {
       return NextResponse.json({ error: "Activity not found." }, { status: 404 });
     }
+    revalidatePath("/");
+    revalidatePath("/activities");
+    revalidatePath(`/activities/${id}`);
     return NextResponse.json({ success: true, activity: updated });
   } catch (err) {
     console.error("PUT /api/admin/activities/[id] error:", err);
@@ -78,6 +82,9 @@ export async function DELETE(
     if (!deleted) {
       return NextResponse.json({ error: "Activity not found." }, { status: 404 });
     }
+    revalidatePath("/");
+    revalidatePath("/activities");
+    revalidatePath(`/activities/${id}`);
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("DELETE /api/admin/activities/[id] error:", err);

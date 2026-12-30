@@ -18,7 +18,7 @@ export const ORG_CONFIG = {
   },
   fullName: {
     en: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla",
-    hi: "सेवाश्री श्री ऋषिकुंज शिक्षा एवं समाज सेवा समिति, संदला",
+    hi: "सेवाश्री श्री ऋषिकुञ्ज शिक्षा एवं समाज सेवा समिति, संदला",
   },
   location: {
     en: "Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, India",
@@ -30,12 +30,14 @@ export const ORG_CONFIG = {
   },
   // Update these placeholders once verified official details are available
   contact: {
-    phonePlaceholder: "+91 [Phone Number Pending Verification]",
-    emailPlaceholder: "contact@rishikunj.org.in (Placeholder)",
+    phone: "+91 9691458612",
+    phoneHref: "tel:+919691458612",
+    email: "rishikunj2026@gmail.com",
+    emailHref: "mailto:rishikunj2026@gmail.com",
     registrationNote: {
       en: "Registration details will be updated upon official verification.",
       hi: "पंजीकरण विवरण आधिकारिक सत्यापन के उपरांत अद्यतन किया जाएगा।",
     },
   },
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://rishikunj.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://new-rishikunj.vercel.app",
 };

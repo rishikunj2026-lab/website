@@ -5,7 +5,7 @@ import Link from "next/link";
 import { MapPin, Mail, Phone, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ORG_CONFIG } from "@/lib/config";
-import { RishikunjLogo } from "@/components/ui/RishikunjLogo";
+import { RishikunjAnimatedLogo } from "@/components/ui/RishikunjAnimatedLogo";
 
 export function Footer() {
   const { lang, t } = useLanguage();
@@ -14,16 +14,13 @@ export function Footer() {
     <footer className="bg-[#091b33] text-slate-300 pt-14 pb-8 mt-auto border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
-          <div className="lg:col-span-2 space-y-3">
-            <div className="flex items-center gap-3">
-              <RishikunjLogo className="w-10 h-10" />
-              <div>
-                <div className="text-xl font-extrabold text-white">
-                  {t.brand.name}
-                </div>
-                <div className="text-xs text-amber-400 font-medium">
-                  {t.brand.fullName}
-                </div>
+          <div className="lg:col-span-2 space-y-3.5">
+            <div className="flex flex-col items-start gap-1.5">
+              <Link href="/" className="group inline-block -ml-2">
+                <RishikunjAnimatedLogo className="h-14 w-48" />
+              </Link>
+              <div className="text-xs sm:text-sm text-amber-400 font-semibold">
+                {t.brand.fullName}
               </div>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-md">
@@ -99,13 +96,21 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span className="text-xs">{ORG_CONFIG.contact.phonePlaceholder}</span>
+                <a
+                  href={ORG_CONFIG.contact.phoneHref}
+                  className="hover:text-white transition-colors"
+                >
+                  {ORG_CONFIG.contact.phone}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span className="text-xs break-all">
-                  {ORG_CONFIG.contact.emailPlaceholder}
-                </span>
+                <a
+                  href={ORG_CONFIG.contact.emailHref}
+                  className="hover:text-white transition-colors break-all"
+                >
+                  {ORG_CONFIG.contact.email}
+                </a>
               </li>
             </ul>
           </div>

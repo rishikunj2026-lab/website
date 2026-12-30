@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
 import { Activity } from "@/models/Activity";
@@ -35,6 +36,8 @@ export async function POST(request: Request) {
   try {
     await connectToDatabase();
     const created = await Activity.create(parsed.data);
+    revalidatePath("/");
+    revalidatePath("/activities");
     return NextResponse.json({ success: true, activity: created }, { status: 201 });
   } catch (err) {
     console.error("POST /api/admin/activities error:", err);

@@ -34,11 +34,19 @@ export const en = {
   },
   categories: {
     "blood-donation": "Blood Donation",
+    "environmental-activities": "Environmental Protection & Conservation",
+    "cleanliness-health": "Cleanliness & Health Campaigns",
+    "gau-seva": "Gau Mata Protection & Gaushala",
+    "dharmik-vaidik-anusthan": "Dharmik & Vedic Anushthan (Yagya etc.)",
     "social-awareness": "Social Awareness",
-    "community-development": "Community Development",
-    "environmental-activities": "Environmental Activities",
-    "animal-welfare": "Animal Welfare",
-    "rural-development": "Rural Development",
+  },
+  categoryTaglines: {
+    "blood-donation": "Voluntary drives & lifesaving donor support",
+    "environmental-activities": "Tree plantation, water & ecological care",
+    "cleanliness-health": "Hygiene drives, health camps & wellness",
+    "gau-seva": "Cow protection, shelter & Gaushala seva",
+    "dharmik-vaidik-anusthan": "Vedic Yagya, Havan & cultural events",
+    "social-awareness": "Community dialogue, values & outreach",
   },
   home: {
     heroBadge: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla",
@@ -48,17 +56,19 @@ export const en = {
     heroPrimaryCta: "Become a Volunteer",
     heroSecondaryCta: "Blood Donation Drive",
     aboutHeading: "About Rishikunj",
-    aboutTitle: "Rooted in Sandla, Serving Humanity with Integrity",
+    aboutTitle: "Rebuilding Society on Bharatiyata, Character & Seva",
+    aboutQuote:
+      "“We aspire to rebuild India on the foundation of Bharatiyata and bring the timeless core principles of Indian culture to every home.”",
     aboutDesc1:
-      "Rishikunj (Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla) works alongside local citizens, youth, and families in Sandla (Tehsil Badnawar, District Dhar, Madhya Pradesh) to nurture self-reliant, compassionate, and aware communities.",
+      "Rishikunj is dedicated to sharing the core principles of the Vedas, Upanishads, Indian Darshana, and Vedic Sanatan wisdom with society.",
     aboutDesc2:
-      "We focus on practical humanitarian action—encouraging voluntary blood donation, supporting rural upliftment, protecting our local environment, and caring for animals—guided by transparency and community participation.",
+      "We believe education must go beyond being a mere collection of information—it must build character and shape life (Character Making & Life Building). Through Satsang, regular Saturday–Sunday online classes, and grassroots welfare, we nurture values alongside community service.",
     missionTitle: "Our Mission",
     missionText:
-      "To mobilize community participation for social welfare, voluntary blood donation, rural development, environmental stewardship, and animal care with dignity and transparency.",
+      "To bring the core principles of the Vedas, Upanishads, Darshana, and Indian culture to every home through Satsang and weekend online classes, while championing character-building education and selfless social service.",
     visionTitle: "Our Vision",
     visionText:
-      "A healthy, environmentally responsible, and compassionate rural and regional society where every individual is empowered to contribute to collective well-being.",
+      "A strong, self-reliant, and compassionate India rebuilt on the foundation of Bharatiyata, noble character, and timeless cultural values.",
     activitiesHeading: "Our Core Initiatives",
     activitiesSubtitle:
       "Focused areas of social service carried out with local community participation.",
@@ -100,50 +110,129 @@ export const en = {
   about: {
     pageTitle: "About Rishikunj",
     pageSubtitle:
-      "Understanding our roots, purpose, values, and commitment to Sandla and Madhya Pradesh.",
-    introTitle: "Who We Are",
+      "Our goal of rebuilding India on Bharatiyata, Vedic Sanatan principles, character-building education, and community service.",
+    goalQuote:
+      "“We aspire to rebuild India on the foundation of Bharatiyata and bring the timeless core principles of Indian culture to every home.”",
+    introTitle: "Who We Are & Our Goal",
     introP1:
-      "Rishikunj (Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla) is a social service organization based in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, India.",
+      "Rishikunj is a social and cultural service organization dedicated to education, values, and community welfare.",
     introP2:
-      "Our work centers on honest, people-led social welfare—bringing neighbors, youth, and well-wishers together for voluntary blood donation, social awareness, rural development, environmental protection, and animal welfare.",
+      "Our foremost goal is to bring the foundational teachings of the Vedas, Upanishads, Indian Darshana, and Vedic Sanatan principles to people in an accessible, practical way. Through regular Satsang and our Saturday–Sunday online classes, we connect youth, students, and families with timeless wisdom.",
+    introP3:
+      "We work to transform education so it is never reduced to a mere piece of information—instead, education must be true character-making and life-building, shaping ethical, confident, and compassionate citizens.",
+    pillarsTitle: "Our Three Educational & Cultural Pillars",
+    pillars: [
+      {
+        title: "Vedas, Upanishads & Darshana",
+        desc: "Sharing the foundational truths of the Vedas, Upanishads, and Vedic Sanatan culture clearly with every household.",
+      },
+      {
+        title: "Satsang & Weekend Online Classes",
+        desc: "Regular Saturday and Sunday online Sanatan classes and Satsang sessions for continuous scriptural dialogue and guidance.",
+      },
+      {
+        title: "Character-Making & Life-Building Education",
+        desc: "Moving beyond rote information toward holistic education that builds noble character, discipline, and purpose in life.",
+      },
+    ],
+    fourPillarsTitle: "Our Four Core Foundations: Shiksha, Suraksha, Seva & Sanskar",
+    fourPillarsSubtitle:
+      "Every educational, cultural, and community initiative of Rishikunj is anchored in these four foundational pillars.",
+    fourPillars: [
+      {
+        title: "Shiksha (Education)",
+        tagline: "Educated Society, Empowered Nation",
+        desc: "Building a holistic education system centered on character-making and life-building rather than mere information.",
+        topics: [
+          "Vedic Sanatan Wisdom — Core teachings of the Vedas, Upanishads & Darshana",
+          "Saturday–Sunday Online Classes & Regular Satsang Dialogue",
+          "Cultivating Ethics, Self-Study, Discipline & Leadership in Students",
+          "Academic Guidance & Support for Rural and Underprivileged Children",
+        ],
+      },
+      {
+        title: "Suraksha (Protection)",
+        tagline: "Protected Life, Harmonious Society",
+        desc: "Strengthening physical, mental, moral, and environmental safety for individuals, families, communities, and nature.",
+        topics: [
+          "Self-Defense, Physical Fitness & Mental Resilience Awareness",
+          "Family & Community Preparedness for Challenging Situations",
+          "Environmental Protection — Tree Plantation, Water Conservation & Cleanliness",
+          "Youth Guidance, De-addiction & Ethical Awareness",
+        ],
+      },
+      {
+        title: "Seva (Selfless Service)",
+        tagline: "Selfless Service, Human Welfare",
+        desc: "Serving communities in need, rural families, healthcare outreach, and cows with empathy, humility, and dedication.",
+        topics: [
+          "Voluntary Blood Donation Drives & Lifesaving Donor Network",
+          "Gau Seva — Protection, Fodder & Compassionate Care for Cows",
+          "Rural Health Awareness, Medical Support & Community Welfare",
+          "Timely Community Relief & Assistance During Times of Need",
+        ],
+      },
+      {
+        title: "Sanskar (Cultural Values)",
+        tagline: "Indian Culture, Noble Character",
+        desc: "Bringing Indian culture, Rishi traditions, and Sanatan values to every home to nurture a value-rooted generation.",
+        topics: [
+          "Bharatiyata-Rooted Living & Family Values (Kutumb Prabodhan)",
+          "Respect for Parents & Teachers, Noble Conduct & Virtues",
+          "Practice of Yajna, Prayer, Yoga, Pranayama & Sattvic Daily Routine",
+          "Fostering Social Harmony & Unity Through Cultural Traditions",
+        ],
+      },
+    ],
     purposeTitle: "Our Purpose",
     purposeItems: [
-      "Social welfare and community development",
-      "Voluntary blood donation activities and awareness",
-      "Social awareness programmes",
-      "Rural development initiatives",
-      "Environmental protection and plantation",
-      "Animal welfare and compassionate care",
-      "Community participation and humanitarian activities",
+      "Sharing Vedas, Upanishads, Darshana, and Vedic Sanatan principles with every home",
+      "Conducting Satsang and regular Saturday–Sunday online classes",
+      "Advancing character-making and life-building education over mere information",
+      "Social welfare, rural upliftment, and community development",
+      "Voluntary blood donation awareness and health outreach",
+      "Environmental protection, tree plantation, and water conservation",
+      "Gau Seva and compassionate care for all living beings",
     ],
-    valuesTitle: "Core Values",
+    valuesTitle: "What We Do — Key Service Initiatives",
+    valuesSubtitle:
+      "Dedicated community, environmental, Gau Seva, and Vedic cultural initiatives carried forward by Rishikunj.",
     values: [
       {
-        title: "Transparency & Honesty",
-        desc: "We communicate only verified facts and maintain strict privacy for donors and volunteers.",
+        title: "Voluntary Blood Donation Drives",
+        category: "blood-donation",
+        desc: "Organizing regular voluntary blood donation camps, maintaining a confidential donor registry, and supporting urgent lifesaving needs.",
       },
       {
-        title: "Compassion in Action",
-        desc: "Serving both human communities and animals with empathy and respect.",
+        title: "Environmental Protection & Conservation",
+        category: "environmental-activities",
+        desc: "Driving native tree plantation, water conservation, plastic-free village initiatives, and ecological stewardship for a greener future.",
       },
       {
-        title: "Community Ownership",
-        desc: "Sustainable social change happens when local residents lead and participate together.",
+        title: "Cleanliness & Health Campaigns",
+        category: "cleanliness-health",
+        desc: "Leading community cleanliness drives, rural health checkup and awareness camps, hygiene education, and preventive wellness outreach.",
       },
       {
-        title: "Environmental Responsibility",
-        desc: "Protecting soil, water, and green cover for future generations in rural Madhya Pradesh.",
+        title: "Gau Mata Protection & Gaushala Construction",
+        category: "gau-seva",
+        desc: "Protecting indigenous cows, building and supporting well-equipped Gaushalas, and ensuring nutritious fodder, water, and veterinary care.",
+      },
+      {
+        title: "Dharmik & Vedic Anushthan (Yagya & Spiritual Events)",
+        category: "dharmik-vaidik-anusthan",
+        desc: "Organizing Vedic Yagyas, Havan, Satsang, and sacred cultural ceremonies for spiritual upliftment, peace, and social harmony.",
       },
     ],
-    historyTitle: "Organization History",
+    historyTitle: "Organization Journey",
     historyText:
-      "Established in Sandla, Tehsil Badnawar, District Dhar, Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti (Rishikunj) reflects a unified commitment to grassroots community service, education, and social welfare.",
+      "Established in Sandla, Tehsil Badnawar, District Dhar, Rishikunj works steadily across four pillars: Shiksha (Education), Suraksha (Protection), Seva (Service), and Sanskar (Values).",
     teamTitle: "Team & Leadership",
     teamNote:
       "Verified office-bearer names and roles are maintained by the organization and will be published here once officially provided. We do not list unverified names or credentials.",
     legalTitle: "Legal & Registration Transparency",
     legalNote:
-      "Registration numbers, 12AB/80G status, or official certificates are not claimed on this website until verified documents are provided by the organization.",
+      "12AB/80G status or official certificates are not claimed on this website until verified documents are provided by the organization.",
   },
   activitiesPage: {
     pageTitle: "Our Activities",
@@ -230,13 +319,13 @@ export const en = {
   },
   footer: {
     description:
-      "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla (Rishikunj) is a social service organization in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, dedicated to community welfare, voluntary blood donation, and rural & environmental upliftment.",
+      "Rishikunj is a social service organization in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh, dedicated to community welfare, voluntary blood donation, and rural & environmental upliftment.",
     quickLinks: "Quick Links",
     focusAreas: "Focus Areas",
     contactDetails: "Location & Contact",
     copyright: "Rishikunj. All rights reserved.",
     transparencyNote:
-      "Official registration numbers, phone, and email placeholders will be updated once verified.",
+      "Official registration numbers will be updated once verified.",
   },
 };
 

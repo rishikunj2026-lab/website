@@ -24,42 +24,118 @@ export const metadata: Metadata = {
     apple: "/images/rishikunj-logo.png",
   },
   title: {
-    default: "Rishikunj | Social Welfare & Community Development — Sandla, MP",
+    default:
+      "Rishikunj (ऋषिकुञ्ज) | Social Welfare, Education & Gau Seva — Sandla, MP",
     template: "%s | Rishikunj",
   },
   description:
-    "Rishikunj (Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla) is a social service organization in Sandla, Tehsil Badnawar, District Dhar, Madhya Pradesh focused on voluntary blood donation, rural development, environmental protection, animal welfare, and social awareness.",
+    "Rishikunj (Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla) in Tehsil Badnawar, District Dhar, MP promotes Vedic education, voluntary blood donation, environmental conservation, Gau Seva, and social awareness.",
   keywords: [
     "Rishikunj",
+    "ऋषिकुञ्ज",
     "Rishikunj Sandla",
+    "ऋषिकुञ्ज संदला",
     "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti Sandla",
+    "सेवाश्री श्री ऋषिकुञ्ज शिक्षा एवं समाज सेवा समिति संदला",
     "NGO in Madhya Pradesh",
     "NGO in Dhar",
     "Badnawar NGO",
-    "Voluntary Blood Donation",
+    "Voluntary Blood Donation Sandla",
+    "Gau Seva Badnawar",
+    "Vedic Sanatan Classes",
     "Social Welfare Madhya Pradesh",
     "Community Development Sandla",
   ],
+  authors: [{ name: "Rishikunj", url: ORG_CONFIG.siteUrl }],
+  creator: "Rishikunj",
+  publisher: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla",
+  category: "Non-profit Organization",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
-    locale: "en_IN",
-    alternateLocale: ["hi_IN"],
-    siteName: "Rishikunj",
-    title: "Rishikunj — Social Service Organization, Sandla (MP)",
+    locale: "hi_IN",
+    alternateLocale: ["en_IN"],
+    url: ORG_CONFIG.siteUrl,
+    siteName: "Rishikunj (ऋषिकुञ्ज)",
+    title: "Rishikunj (ऋषिकुञ्ज) — Social Service Organization, Sandla (MP)",
     description:
-      "Community development, voluntary blood donation awareness, rural upliftment, environmental protection, and animal welfare in Sandla, District Dhar, Madhya Pradesh.",
+      "Vedic education, voluntary blood donation, environmental conservation, cleanliness & health drives, Gau Seva, and Dharmik anushthan in Sandla, District Dhar, MP.",
     images: [
       {
-        url: "/images/slides/slide-4.jpg",
+        url: "/images/slides/banner-4.jpg",
         width: 1280,
         height: 720,
         alt: "Rishikunj Social Service Organization",
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rishikunj (ऋषिकुञ्ज) — Social Service Organization, Sandla (MP)",
+    description:
+      "Vedic education, voluntary blood donation, environmental conservation, Gau Seva, and social welfare in Sandla, Badnawar, Dhar, MP.",
+    images: ["/images/slides/banner-4.jpg"],
+  },
   alternates: {
     canonical: "/",
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["NGO", "Organization"],
+      "@id": `${ORG_CONFIG.siteUrl}/#organization`,
+      name: "Rishikunj",
+      alternateName: [
+        "ऋषिकुञ्ज",
+        ORG_CONFIG.fullName.en,
+        ORG_CONFIG.fullName.hi,
+      ],
+      url: ORG_CONFIG.siteUrl,
+      logo: `${ORG_CONFIG.siteUrl}/images/rishikunj-logo.png`,
+      image: `${ORG_CONFIG.siteUrl}/images/slides/banner-4.jpg`,
+      email: ORG_CONFIG.contact.email,
+      telephone: ORG_CONFIG.contact.phone,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Sandla, Tehsil Badnawar",
+        addressLocality: "Badnawar",
+        addressRegion: "Madhya Pradesh",
+        addressCountry: "IN",
+      },
+      areaServed: ["Sandla", "Badnawar", "Dhar", "Madhya Pradesh", "India"],
+      knowsAbout: [
+        "Vedic Education",
+        "Character Building",
+        "Voluntary Blood Donation",
+        "Environmental Conservation",
+        "Cleanliness and Health Campaigns",
+        "Gau Seva",
+        "Dharmik and Vedic Anushthan",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${ORG_CONFIG.siteUrl}/#website`,
+      url: ORG_CONFIG.siteUrl,
+      name: "Rishikunj",
+      alternateName: "ऋषिकुञ्ज",
+      inLanguage: ["hi-IN", "en-IN"],
+      publisher: { "@id": `${ORG_CONFIG.siteUrl}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -73,6 +149,10 @@ export default function RootLayout({
       className={`${jakarta.variable} ${devanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

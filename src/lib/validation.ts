@@ -2,11 +2,11 @@ import { z } from "zod";
 
 export const ACTIVITY_CATEGORIES = [
   "blood-donation",
-  "social-awareness",
-  "community-development",
   "environmental-activities",
-  "animal-welfare",
-  "rural-development",
+  "cleanliness-health",
+  "gau-seva",
+  "dharmik-vaidik-anusthan",
+  "social-awareness",
 ] as const;
 
 export type ActivityCategory = (typeof ACTIVITY_CATEGORIES)[number];

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
 import { GalleryImage } from "@/models/GalleryImage";
@@ -35,6 +36,8 @@ export async function POST(request: Request) {
   try {
     await connectToDatabase();
     const created = await GalleryImage.create(parsed.data);
+    revalidatePath("/");
+    revalidatePath("/gallery");
     return NextResponse.json({ success: true, image: created }, { status: 201 });
   } catch (err) {
     console.error("POST /api/admin/gallery error:", err);

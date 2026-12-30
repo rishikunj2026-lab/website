@@ -10,7 +10,7 @@ export function RishikunjLogo({
     <div className={`${className} relative shrink-0 rounded-full overflow-hidden`}>
       <Image
         src="/images/rishikunj-logo.png"
-        alt="सेवाश्री श्री ऋषिकुंज शिक्षा एवं समाज सेवा समिति, संदला"
+        alt="सेवाश्री श्री ऋषिकुञ्ज शिक्षा एवं समाज सेवा समिति, संदला"
         fill
         sizes="64px"
         className="object-contain"

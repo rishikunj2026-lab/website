@@ -8,8 +8,6 @@ import {
   Droplets,
   HeartHandshake,
   Leaf,
-  PawPrint,
-  Sprout,
   Users,
   MapPin,
   ShieldCheck,
@@ -17,13 +15,16 @@ import {
   Eye,
   GraduationCap,
   Sparkles,
+  Phone,
+  Mail,
+  Stethoscope,
+  Flame,
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { HeroSlider } from "@/components/ui/HeroSlider";
 import { HeroTypewriter, TypewriterText } from "@/components/ui/HeroTypewriter";
+import { RishikunjImage } from "@/components/ui/RishikunjImage";
 import type { ActivityItem, GalleryItem } from "@/types";
 import { ORG_CONFIG } from "@/lib/config";
 
@@ -36,24 +37,51 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
   const { lang, t } = useLanguage();
 
   const focusIcons = [
-    { key: "blood-donation", icon: Droplets, color: "text-red-600 bg-red-50" },
-    { key: "social-awareness", icon: Users, color: "text-[#0f294a] bg-slate-100" },
-    { key: "community-development", icon: HeartHandshake, color: "text-amber-700 bg-amber-50" },
-    { key: "environmental-activities", icon: Leaf, color: "text-emerald-700 bg-emerald-50" },
-    { key: "animal-welfare", icon: PawPrint, color: "text-orange-700 bg-orange-50" },
-    { key: "rural-development", icon: Sprout, color: "text-teal-700 bg-teal-50" },
+    {
+      key: "blood-donation",
+      icon: Droplets,
+      color: "text-red-600 bg-red-50 border-red-200/80",
+      accent: "hover:border-red-300/80",
+    },
+    {
+      key: "environmental-activities",
+      icon: Leaf,
+      color: "text-emerald-700 bg-emerald-50 border-emerald-200/80",
+      accent: "hover:border-emerald-300/80",
+    },
+    {
+      key: "cleanliness-health",
+      icon: Stethoscope,
+      color: "text-sky-700 bg-sky-50 border-sky-200/80",
+      accent: "hover:border-sky-300/80",
+    },
+    {
+      key: "gau-seva",
+      icon: HeartHandshake,
+      color: "text-[#C65308] bg-amber-50 border-amber-200/80",
+      accent: "hover:border-amber-300/80",
+    },
+    {
+      key: "dharmik-vaidik-anusthan",
+      icon: Flame,
+      color: "text-orange-600 bg-orange-50 border-orange-200/80",
+      accent: "hover:border-orange-300/80",
+    },
+    {
+      key: "social-awareness",
+      icon: Users,
+      color: "text-[#142C4C] bg-slate-100 border-slate-200",
+      accent: "hover:border-[#142C4C]/40",
+    },
   ] as const;
 
   const previewActivities = activities.slice(0, 3);
   const previewGallery = gallery.slice(0, 4);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <Header />
-
-      <main className="flex-1">
+    <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-x-clip bg-[#FFF9ED] border-b border-[#F5B52E]/25">
+        <section className="relative overflow-x-clip bg-[#FFF9ED]">
           {/* Subtle Temple Silhouette & Foliage Background */}
           <Image
             src="/images/hero-banner.jpg"
@@ -219,12 +247,16 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
         <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-4">
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9ED] border border-[#F5B52E]/45 text-sm sm:text-base font-extrabold text-[#C2410C]">
+                <span className="w-2 h-2 rounded-full bg-[#E98A08]" />
                 {t.home.aboutHeading}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f294a] leading-snug">
                 {t.home.aboutTitle}
               </h2>
+              <blockquote className="rounded-xl bg-[#FFF9ED] border-l-4 border-[#E98A08] px-4 py-3 text-sm sm:text-base font-bold text-[#142C4C] leading-relaxed">
+                {t.home.aboutQuote}
+              </blockquote>
               <p className="text-slate-600 leading-relaxed">
                 {t.home.aboutDesc1}
               </p>
@@ -275,7 +307,8 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 mb-1.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9ED] border border-[#F5B52E]/45 text-sm sm:text-base font-extrabold text-[#C2410C] mb-2">
+                  <span className="w-2 h-2 rounded-full bg-[#E98A08]" />
                   {t.nav.activities}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">
@@ -294,21 +327,29 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
               </Link>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-              {focusIcons.map(({ key, icon: Icon, color }) => (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-12">
+              {focusIcons.map(({ key, icon: Icon, color, accent }) => (
                 <Link
                   key={key}
                   href={`/activities?category=${key}`}
-                  className="flex items-center gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200/90 hover:border-[#0f294a]/30 hover:bg-white transition-all"
+                  className={`group relative flex items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#FFFDF8] to-[#FFF9ED]/60 border border-[#F5B52E]/35 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 ${accent}`}
                 >
-                  <div
-                    className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${color}`}
-                  >
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div
+                      className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${color}`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#142C4C] leading-snug group-hover:text-[#C65308] transition-colors">
+                        {t.categories[key]}
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-1 line-clamp-1">
+                        {t.categoryTaglines[key]}
+                      </p>
+                    </div>
                   </div>
-                  <span className="text-sm font-bold text-[#0f294a]">
-                    {t.categories[key]}
-                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#E98A08]/70 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#E98A08]" />
                 </Link>
               ))}
             </div>
@@ -321,7 +362,7 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   className="group rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden hover:shadow-md transition-all flex flex-col"
                 >
                   <div className="relative h-44 bg-slate-100 overflow-hidden">
-                    <Image
+                    <RishikunjImage
                       src={act.imageUrl || "/images/community.svg"}
                       alt={lang === "hi" ? act.titleHi : act.titleEn}
                       fill
@@ -358,8 +399,8 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider">
-                  <Droplets className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/30 text-amber-300 text-sm sm:text-base font-extrabold">
+                  <Droplets className="w-4 h-4" />
                   <span>{t.home.bloodHeading}</span>
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-extrabold leading-tight">
@@ -397,7 +438,8 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
         {/* Community Impact (Integrity-First, No Fabricated Metrics) */}
         <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 mb-1.5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9ED] border border-[#F5B52E]/45 text-sm sm:text-base font-extrabold text-[#C2410C] mb-2">
+              <span className="w-2 h-2 rounded-full bg-[#E98A08]" />
               {t.home.impactHeading}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">
@@ -431,7 +473,8 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 mb-1.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9ED] border border-[#F5B52E]/45 text-sm sm:text-base font-extrabold text-[#C2410C] mb-2">
+                  <span className="w-2 h-2 rounded-full bg-[#E98A08]" />
                   {t.nav.gallery}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">
@@ -457,7 +500,7 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   href="/gallery"
                   className="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]"
                 >
-                  <Image
+                  <RishikunjImage
                     src={item.imageUrl}
                     alt={lang === "hi" ? item.titleHi : item.titleEn}
                     fill
@@ -497,38 +540,84 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
 
         {/* Contact Section */}
         <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700">
-                {t.nav.contact}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">
-                {t.home.contactHeading}
-              </h2>
-              <p className="text-slate-600 leading-relaxed">
-                {t.home.contactSubtitle}
-              </p>
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div className="lg:col-span-5 rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="space-y-2.5">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9ED] border border-[#F5B52E]/45 text-sm sm:text-base font-extrabold text-[#C2410C]">
+                    <span className="w-2 h-2 rounded-full bg-[#E98A08]" />
+                    {t.nav.contact}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#142C4C]">
+                    {t.home.contactHeading}
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#667085] leading-relaxed">
+                    {t.home.contactSubtitle}
+                  </p>
+                </div>
 
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3 text-sm">
-                <div className="flex items-start gap-2.5 text-slate-700">
-                  <MapPin className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <span>{ORG_CONFIG.location[lang]}</span>
+                <div className="pt-4 border-t border-slate-100 space-y-4 text-sm">
+                  <div className="flex items-start gap-3.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#FFF9ED] border border-[#F5B52E]/40 text-[#E98A08] flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#667085]">
+                        {t.contactPage.addressLabel}
+                      </div>
+                      <div className="text-slate-800 font-medium mt-0.5">
+                        {ORG_CONFIG.location[lang]}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="w-9 h-9 rounded-xl bg-slate-100 text-[#142C4C] flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#667085]">
+                        {t.contactPage.phoneLabel}
+                      </div>
+                      <a
+                        href={ORG_CONFIG.contact.phoneHref}
+                        className="text-[#142C4C] font-semibold hover:text-[#E98A08] transition-colors mt-0.5 inline-block"
+                      >
+                        {ORG_CONFIG.contact.phone}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="w-9 h-9 rounded-xl bg-slate-100 text-[#142C4C] flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#667085]">
+                        {t.contactPage.emailLabel}
+                      </div>
+                      <a
+                        href={ORG_CONFIG.contact.emailHref}
+                        className="text-[#142C4C] font-semibold hover:text-[#E98A08] transition-colors mt-0.5 inline-block break-all"
+                      >
+                        {ORG_CONFIG.contact.email}
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-start gap-2.5 text-slate-500 text-xs">
-                  <ShieldCheck className="w-4 h-4 text-[#0f294a] shrink-0 mt-0.5" />
-                  <span>{t.common.verifiedNote}</span>
-                </div>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 flex items-start gap-2.5 text-slate-500 text-xs">
+                <ShieldCheck className="w-4 h-4 text-[#142C4C] shrink-0 mt-0.5" />
+                <span>{t.common.verifiedNote}</span>
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs">
+            <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs flex flex-col justify-center">
               <ContactForm />
             </div>
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
   );
 }

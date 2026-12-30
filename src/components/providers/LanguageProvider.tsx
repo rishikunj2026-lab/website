@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { DEFAULT_LANGUAGE, type SupportedLanguage } from "@/lib/config";
 import { translations, type TranslationDictionary } from "@/translations";
 
@@ -41,7 +48,7 @@ export function LanguageProvider({
     });
   }, []);
 
-  const setLang = (nextLang: SupportedLanguage) => {
+  const setLang = useCallback((nextLang: SupportedLanguage) => {
     setLangState(nextLang);
     try {
       localStorage.setItem(STORAGE_KEY, nextLang);
@@ -49,16 +56,19 @@ export function LanguageProvider({
       // Ignore
     }
     document.documentElement.lang = nextLang;
-  };
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      lang,
+      setLang,
+      t: translations[lang],
+    }),
+    [lang, setLang]
+  );
 
   return (
-    <LanguageContext.Provider
-      value={{
-        lang,
-        setLang,
-        t: translations[lang],
-      }}
-    >
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

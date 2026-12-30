@@ -1,22 +1,68 @@
 import type { MetadataRoute } from "next";
 import { ORG_CONFIG } from "@/lib/config";
+import { getPublicActivities } from "@/lib/data";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = ORG_CONFIG.siteUrl;
-  const routes = [
-    "",
-    "/about",
-    "/activities",
-    "/gallery",
-    "/volunteer",
-    "/blood-donation",
-    "/contact",
+  const now = new Date();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/activities`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/blood-donation`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/gallery`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/volunteer`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
   ];
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" || route === "/activities" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.8,
-  }));
+  try {
+    const activities = await getPublicActivities();
+    const activityRoutes: MetadataRoute.Sitemap = activities.map((act) => ({
+      url: `${baseUrl}/activities/${act._id}`,
+      lastModified: act.date ? new Date(act.date) : now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }));
+    return [...staticRoutes, ...activityRoutes];
+  } catch {
+    return staticRoutes;
+  }
 }
