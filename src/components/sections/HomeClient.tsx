@@ -15,8 +15,8 @@ import {
   ShieldCheck,
   Target,
   Eye,
-  Heart,
   GraduationCap,
+  Sparkles,
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Header } from "@/components/layout/Header";
@@ -110,77 +110,79 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   </Link>
                 </div>
 
-                {/* 4 Official Rishikunj Feature Cards */}
+                {/* 4 Official Rishikunj Pillars: Shiksha, Suraksha, Seva, Sanskar */}
                 <div className="animate-hero-enter-delay-2 pt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
                     {
                       num: "01",
                       icon: GraduationCap,
-                      title: lang === "hi" ? "शिक्षा" : "Education",
+                      title: lang === "hi" ? "शिक्षा" : "Shiksha",
                       sub:
                         lang === "hi"
                           ? "शिक्षित समाज, सशक्त राष्ट्र"
                           : "Educated Society, Strong Nation",
-                      cardBg: "bg-[#FFF5F5]/90 border-rose-200/80 hover:border-rose-300",
-                      iconBox: "bg-rose-100/90 text-rose-700",
-                      titleColor: "text-[#142C4C]",
+                      accentBar: "from-[#E98A08] to-[#F5B52E]",
+                      iconBox: "bg-amber-50 text-[#C2410C] ring-1 ring-amber-200/80",
+                      highlight: "group-hover:text-[#C2410C]",
                     },
                     {
                       num: "02",
                       icon: ShieldCheck,
-                      title: lang === "hi" ? "सुरक्षा" : "Protection",
+                      title: lang === "hi" ? "सुरक्षा" : "Suraksha",
                       sub:
                         lang === "hi"
                           ? "सुरक्षित जीवन, सुखी समाज"
                           : "Safe Life, Happy Society",
-                      cardBg: "bg-[#F2F6FC]/90 border-[#142C4C]/15 hover:border-[#142C4C]/35",
-                      iconBox: "bg-[#142C4C]/10 text-[#142C4C]",
-                      titleColor: "text-[#142C4C]",
+                      accentBar: "from-[#142C4C] to-[#2563EB]",
+                      iconBox: "bg-slate-100 text-[#142C4C] ring-1 ring-[#142C4C]/15",
+                      highlight: "group-hover:text-[#142C4C]",
                     },
                     {
                       num: "03",
-                      icon: Sprout,
-                      title:
-                        lang === "hi" ? "पर्यावरण संरक्षण" : "Environment",
+                      icon: HeartHandshake,
+                      title: lang === "hi" ? "सेवा" : "Seva",
                       sub:
                         lang === "hi"
-                          ? "हरियाली बढ़ाएं, जीवन बचाएं"
-                          : "Grow Greenery, Save Lives",
-                      cardBg: "bg-[#F2FAF5]/90 border-emerald-200/80 hover:border-emerald-300",
-                      iconBox: "bg-emerald-100/90 text-emerald-700",
-                      titleColor: "text-[#142C4C]",
+                          ? "निःस्वार्थ सेवा, मानव कल्याण"
+                          : "Selfless Service, Welfare",
+                      accentBar: "from-emerald-600 to-teal-500",
+                      iconBox: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80",
+                      highlight: "group-hover:text-emerald-700",
                     },
                     {
                       num: "04",
-                      icon: Heart,
-                      title: lang === "hi" ? "गौ सेवा" : "Gau Seva",
+                      icon: Sparkles,
+                      title: lang === "hi" ? "संस्कार" : "Sanskar",
                       sub:
                         lang === "hi"
-                          ? "गौ रक्षा, संस्कृति रक्षा संकल्प"
-                          : "Cow & Culture Protection",
-                      cardBg: "bg-[#FFF9ED]/95 border-[#F5B52E]/50 hover:border-[#E98A08]",
-                      iconBox: "bg-[#F5B52E]/25 text-[#E98A08]",
-                      titleColor: "text-[#142C4C]",
+                          ? "भारतीय संस्कृति, श्रेष्ठ चरित्र"
+                          : "Cultural Values & Character",
+                      accentBar: "from-[#F5B52E] to-[#E98A08]",
+                      iconBox: "bg-[#FFF9ED] text-[#E98A08] ring-1 ring-[#F5B52E]/50",
+                      highlight: "group-hover:text-[#E98A08]",
                     },
-                  ].map(({ num, icon: Icon, title, sub, cardBg, iconBox, titleColor }) => (
+                  ].map(({ num, icon: Icon, title, sub, accentBar, iconBox, highlight }) => (
                     <div
                       key={num}
-                      className={`h-full rounded-2xl border p-3.5 shadow-[0_6px_18px_-8px_rgba(20,44,76,0.12)] backdrop-blur-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_24px_-10px_rgba(20,44,76,0.2)] flex flex-col ${cardBg}`}
+                      className="group relative h-full rounded-2xl bg-white/95 border border-[#142C4C]/10 hover:border-[#E98A08]/60 shadow-[0_8px_22px_-10px_rgba(20,44,76,0.14)] hover:shadow-[0_14px_28px_-12px_rgba(20,44,76,0.24)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col"
                     >
-                      <div className="flex items-center justify-between mb-2.5">
-                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${iconBox}`}>
-                          <Icon className="w-4 h-4" />
+                      <div className={`h-1 w-full bg-gradient-to-r ${accentBar}`} />
+                      <div className="p-3.5 flex-1 flex flex-col">
+                        <div className="flex items-center justify-between mb-2.5">
+                          <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${iconBox}`}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <span className="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-[#667085]">
+                            {num}
+                          </span>
                         </div>
-                        <span className="text-[10px] font-bold tracking-wider text-[#667085]">
-                          {num}
-                        </span>
+                        <div className={`text-sm sm:text-base font-extrabold tracking-tight text-[#142C4C] transition-colors ${highlight}`}>
+                          {title}
+                        </div>
+                        <p className="text-[11px] text-[#667085] leading-relaxed mt-1">
+                          {sub}
+                        </p>
                       </div>
-                      <div className={`text-xs sm:text-sm font-extrabold leading-snug ${titleColor}`}>
-                        {title}
-                      </div>
-                      <p className="text-[11px] text-[#667085] leading-relaxed mt-1">
-                        {sub}
-                      </p>
                     </div>
                   ))}
                 </div>
