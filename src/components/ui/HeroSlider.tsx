@@ -13,24 +13,19 @@ interface SlideItem {
 
 const HERO_SLIDES: SlideItem[] = [
   {
-    src: "/images/rishikunj-hero.jpg",
-    titleHi: "ऋषिकुञ्ज — शिक्षा • सुरक्षा • सेवा • संस्कार",
-    titleEn: "Rishikunj — Education • Protection • Service • Values",
-  },
-  {
     src: "/images/slides/slide-1.jpg",
-    titleHi: "हमारे उद्देश्य एवं ऑनलाइन सनातनी कक्षा",
-    titleEn: "Our Objectives & Weekend Sanatan Classes",
+    titleHi: "हमारा संकल्प — शिक्षा, सुरक्षा, गोसेवा एवं संस्कृति",
+    titleEn: "Our Resolve — Education, Protection, Gau Seva & Culture",
   },
   {
     src: "/images/slides/slide-2.jpg",
-    titleHi: "हमारा संकल्प — शिक्षा, सुरक्षा, गोसेवा, पर्यावरण",
-    titleEn: "Our Resolve — Education, Protection, Cow Care & Environment",
+    titleHi: "प्रत्येक शनिवार व रविवार — शास्त्र की सनातन कक्षाएँ",
+    titleEn: "Every Saturday & Sunday — Shastra Sanatan Classes",
   },
   {
     src: "/images/slides/slide-3.jpg",
-    titleHi: "प्रत्येक शनिवार व रविवार — शास्त्र की सनातन कक्षाएँ",
-    titleEn: "Every Saturday & Sunday — Shastra Sanatan Classes",
+    titleHi: "हमारे उद्देश्य एवं ऑनलाइन सनातनी कक्षा",
+    titleEn: "Our Objectives & Weekend Sanatan Classes",
   },
   {
     src: "/images/slides/slide-4.jpg",
