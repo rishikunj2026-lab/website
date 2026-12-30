@@ -110,76 +110,67 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                   </Link>
                 </div>
 
-                {/* 4 Official Rishikunj Pillars: Shiksha, Suraksha, Seva, Sanskar */}
-                <div className="animate-hero-enter-delay-2 pt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {/* 4 Official Rishikunj Pillars: 2x2 Horizontal Editorial Cards */}
+                <div className="animate-hero-enter-delay-2 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
                     {
-                      num: "01",
                       icon: GraduationCap,
                       title: lang === "hi" ? "शिक्षा" : "Shiksha",
                       sub:
                         lang === "hi"
                           ? "शिक्षित समाज, सशक्त राष्ट्र"
                           : "Educated Society, Strong Nation",
-                      accentBar: "from-[#E98A08] to-[#F5B52E]",
-                      iconBox: "bg-amber-50 text-[#C2410C] ring-1 ring-amber-200/80",
-                      highlight: "group-hover:text-[#C2410C]",
+                      iconBg: "bg-gradient-to-br from-[#F5B52E] to-[#E98A08] text-white",
+                      dot: "bg-[#E98A08]",
                     },
                     {
-                      num: "02",
                       icon: ShieldCheck,
                       title: lang === "hi" ? "सुरक्षा" : "Suraksha",
                       sub:
                         lang === "hi"
                           ? "सुरक्षित जीवन, सुखी समाज"
                           : "Safe Life, Happy Society",
-                      accentBar: "from-[#142C4C] to-[#2563EB]",
-                      iconBox: "bg-slate-100 text-[#142C4C] ring-1 ring-[#142C4C]/15",
-                      highlight: "group-hover:text-[#142C4C]",
+                      iconBg: "bg-gradient-to-br from-[#1D3C66] to-[#142C4C] text-white",
+                      dot: "bg-[#142C4C]",
                     },
                     {
-                      num: "03",
                       icon: HeartHandshake,
                       title: lang === "hi" ? "सेवा" : "Seva",
                       sub:
                         lang === "hi"
                           ? "निःस्वार्थ सेवा, मानव कल्याण"
                           : "Selfless Service, Welfare",
-                      accentBar: "from-emerald-600 to-teal-500",
-                      iconBox: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80",
-                      highlight: "group-hover:text-emerald-700",
+                      iconBg: "bg-gradient-to-br from-emerald-600 to-teal-700 text-white",
+                      dot: "bg-emerald-600",
                     },
                     {
-                      num: "04",
                       icon: Sparkles,
                       title: lang === "hi" ? "संस्कार" : "Sanskar",
                       sub:
                         lang === "hi"
                           ? "भारतीय संस्कृति, श्रेष्ठ चरित्र"
                           : "Cultural Values & Character",
-                      accentBar: "from-[#F5B52E] to-[#E98A08]",
-                      iconBox: "bg-[#FFF9ED] text-[#E98A08] ring-1 ring-[#F5B52E]/50",
-                      highlight: "group-hover:text-[#E98A08]",
+                      iconBg: "bg-gradient-to-br from-[#EA580C] to-[#C2410C] text-white",
+                      dot: "bg-[#EA580C]",
                     },
-                  ].map(({ num, icon: Icon, title, sub, accentBar, iconBox, highlight }) => (
+                  ].map(({ icon: Icon, title, sub, iconBg, dot }) => (
                     <div
-                      key={num}
-                      className="group relative h-full rounded-2xl bg-white/95 border border-[#142C4C]/10 hover:border-[#E98A08]/60 shadow-[0_8px_22px_-10px_rgba(20,44,76,0.14)] hover:shadow-[0_14px_28px_-12px_rgba(20,44,76,0.24)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col"
+                      key={title}
+                      className="group flex items-center gap-3.5 rounded-2xl bg-white/90 hover:bg-white border border-[#142C4C]/10 hover:border-[#E98A08]/60 px-4 py-3.5 shadow-[0_6px_20px_-10px_rgba(20,44,76,0.14)] hover:shadow-[0_12px_26px_-10px_rgba(233,138,8,0.25)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
                     >
-                      <div className={`h-1 w-full bg-gradient-to-r ${accentBar}`} />
-                      <div className="p-3.5 flex-1 flex flex-col">
-                        <div className="flex items-center justify-between mb-2.5">
-                          <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${iconBox}`}>
-                            <Icon className="w-4 h-4" />
-                          </div>
-                          <span className="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-[#667085]">
-                            {num}
+                      <div
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-105 ${iconBg}`}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
+                          <span className="text-sm sm:text-[15px] font-extrabold text-[#142C4C] group-hover:text-[#E98A08] transition-colors">
+                            {title}
                           </span>
                         </div>
-                        <div className={`text-sm sm:text-base font-extrabold tracking-tight text-[#142C4C] transition-colors ${highlight}`}>
-                          {title}
-                        </div>
-                        <p className="text-[11px] text-[#667085] leading-relaxed mt-1">
+                        <p className="text-xs text-[#667085] leading-snug mt-0.5 truncate">
                           {sub}
                         </p>
                       </div>
