@@ -24,7 +24,6 @@ import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { HeroSlider } from "@/components/ui/HeroSlider";
 import { HeroTypewriter } from "@/components/ui/HeroTypewriter";
-import { HeroBadgeTypewriter } from "@/components/ui/HeroBadgeTypewriter";
 import type { ActivityItem, GalleryItem } from "@/types";
 import { ORG_CONFIG } from "@/lib/config";
 
@@ -80,13 +79,7 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              <div className="lg:col-span-6 space-y-4">
-                <HeroBadgeTypewriter
-                  key={`badge-${lang}`}
-                  lang={lang}
-                  text={t.home.heroBadge}
-                />
-
+              <div className="lg:col-span-6 space-y-5">
                 <HeroTypewriter
                   key={lang}
                   lang={lang}
