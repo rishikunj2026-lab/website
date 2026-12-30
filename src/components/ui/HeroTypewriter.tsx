@@ -138,12 +138,12 @@ export function HeroTypewriter({ lang, subtitle }: HeroTypewriterProps) {
         )}
       </h1>
 
-      <p className="animate-hero-enter-delay-1 text-base sm:text-[17px] text-[#667085] leading-[1.65] max-w-xl min-h-[4.2rem] sm:min-h-[3.5rem]">
+      <p className="animate-hero-enter-delay-1 text-base sm:text-[17px] font-medium text-[#142C4C] leading-[1.65] max-w-xl min-h-[4.2rem] sm:min-h-[3.5rem]">
         {subtitleSegments.slice(0, subtitleCount).join("")}
         {titleDone && !subtitleDone && (
           <span
             aria-hidden="true"
-            className="inline-block w-[2px] h-[1em] bg-[#142C4C] ml-0.5 align-middle animate-pulse"
+            className="inline-block w-[2px] h-[1em] bg-[#E98A08] ml-0.5 align-middle animate-pulse"
           />
         )}
       </p>
