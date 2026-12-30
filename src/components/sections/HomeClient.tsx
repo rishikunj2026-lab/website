@@ -121,7 +121,6 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                           ? "शिक्षित समाज, सशक्त राष्ट्र"
                           : "Educated Society, Strong Nation",
                       iconBg: "bg-gradient-to-br from-[#F5B52E] to-[#E98A08] text-white",
-                      dot: "bg-[#E98A08]",
                     },
                     {
                       icon: ShieldCheck,
@@ -131,7 +130,6 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                           ? "सुरक्षित जीवन, सुखी समाज"
                           : "Safe Life, Happy Society",
                       iconBg: "bg-gradient-to-br from-[#1D3C66] to-[#142C4C] text-white",
-                      dot: "bg-[#142C4C]",
                     },
                     {
                       icon: HeartHandshake,
@@ -141,7 +139,6 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                           ? "निःस्वार्थ सेवा, मानव कल्याण"
                           : "Selfless Service, Welfare",
                       iconBg: "bg-gradient-to-br from-emerald-600 to-teal-700 text-white",
-                      dot: "bg-emerald-600",
                     },
                     {
                       icon: Sparkles,
@@ -151,9 +148,8 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                           ? "भारतीय संस्कृति, श्रेष्ठ चरित्र"
                           : "Cultural Values & Character",
                       iconBg: "bg-gradient-to-br from-[#EA580C] to-[#C2410C] text-white",
-                      dot: "bg-[#EA580C]",
                     },
-                  ].map(({ icon: Icon, title, sub, iconBg, dot }) => (
+                  ].map(({ icon: Icon, title, sub, iconBg }) => (
                     <div
                       key={title}
                       className="group flex items-center gap-3.5 rounded-2xl bg-white/90 hover:bg-white border border-[#142C4C]/10 hover:border-[#E98A08]/60 px-4 py-3.5 shadow-[0_6px_20px_-10px_rgba(20,44,76,0.14)] hover:shadow-[0_12px_26px_-10px_rgba(233,138,8,0.25)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
@@ -164,11 +160,8 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                         <Icon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
-                          <span className="text-sm sm:text-[15px] font-extrabold text-[#142C4C] group-hover:text-[#E98A08] transition-colors">
-                            {title}
-                          </span>
+                        <div className="text-sm sm:text-[15px] font-extrabold text-[#142C4C] group-hover:text-[#E98A08] transition-colors">
+                          {title}
                         </div>
                         <p className="text-xs text-[#667085] leading-snug mt-0.5 truncate">
                           {sub}
