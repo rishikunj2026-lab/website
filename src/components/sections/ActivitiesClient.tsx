@@ -7,6 +7,7 @@ import { Calendar, MapPin, Info } from "lucide-react";
 import { RishikunjImage } from "@/components/ui/RishikunjImage";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ACTIVITY_CATEGORIES, type ActivityCategory } from "@/lib/validation";
+import { formatDisplayDate } from "@/lib/date";
 import type { ActivityItem } from "@/types";
 
 export function ActivitiesClient({
@@ -115,7 +116,7 @@ export function ActivitiesClient({
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        {act.date}
+                        {formatDisplayDate(act.date)}
                       </span>
                     </div>
                     <h2 className="text-lg font-bold text-[#0f294a] mb-2">

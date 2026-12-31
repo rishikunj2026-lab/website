@@ -6,6 +6,7 @@ import { X, Calendar } from "lucide-react";
 import { RishikunjImage } from "@/components/ui/RishikunjImage";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ACTIVITY_CATEGORIES } from "@/lib/validation";
+import { formatDisplayDate } from "@/lib/date";
 import type { GalleryItem } from "@/types";
 
 export function GalleryClient({ items }: { items: GalleryItem[] }) {
@@ -100,7 +101,7 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
                         </span>
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="w-3 h-3" />
-                          {item.date}
+                          {formatDisplayDate(item.date)}
                         </span>
                       </div>
                       <h2 className="text-base font-bold text-[#0f294a]">
@@ -159,7 +160,7 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
                   : lightboxItem.captionEn}
               </p>
               <span className="text-xs text-slate-500 shrink-0">
-                {lightboxItem.date}
+                {formatDisplayDate(lightboxItem.date)}
               </span>
             </div>
           </div>

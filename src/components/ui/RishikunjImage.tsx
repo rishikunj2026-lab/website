@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image, { type ImageProps } from "next/image";
 import { RishikunjLoader } from "@/components/ui/RishikunjLoader";
 
@@ -12,8 +12,8 @@ interface RishikunjImageProps extends ImageProps {
 
 /**
  * Next.js Image wrapper that displays the Rishikunj medallion loader
- * until the actual image finishes loading, bypasses double-hop optimization
- * for /api/media/ endpoints, and retries/falls back cleanly on error.
+ * until the actual image finishes loading, handles already-cached images,
+ * bypasses double-hop optimization for /api/media/, and retries/falls back on error.
  */
 export function RishikunjImage({
   wrapperClassName = "",
@@ -27,6 +27,7 @@ export function RishikunjImage({
   unoptimized,
   ...props
 }: RishikunjImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -39,6 +40,17 @@ export function RishikunjImage({
       ? `${src}${src.includes("?") ? "&" : "?"}retry=${retryCount}`
       : src;
 
+  // Handle images that already finished loading from browser cache before hydration
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      const t = setTimeout(() => setLoaded(true), 0);
+      return () => clearTimeout(t);
+    }
+    const safety = setTimeout(() => setLoaded(true), 4000);
+    return () => clearTimeout(safety);
+  }, [effectiveSrc]);
+
   return (
     <div className={`relative w-full h-full overflow-hidden ${wrapperClassName}`}>
       {!loaded && (
@@ -50,6 +62,7 @@ export function RishikunjImage({
         </div>
       )}
       <Image
+        ref={imgRef}
         alt={alt}
         {...props}
         src={effectiveSrc}

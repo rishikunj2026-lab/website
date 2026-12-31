@@ -27,6 +27,7 @@ import { HeroTypewriter, TypewriterText } from "@/components/ui/HeroTypewriter";
 import { RishikunjImage } from "@/components/ui/RishikunjImage";
 import type { ActivityItem, GalleryItem } from "@/types";
 import { ORG_CONFIG } from "@/lib/config";
+import { formatDisplayDate } from "@/lib/date";
 
 interface HomeClientProps {
   activities: ActivityItem[];
@@ -379,7 +380,7 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
                       <span className="font-semibold text-[#0f294a]">
                         {t.categories[act.category]}
                       </span>
-                      <span>{act.date}</span>
+                      <span>{formatDisplayDate(act.date)}</span>
                     </div>
                     <h3 className="text-base font-bold text-[#0f294a] mb-2 line-clamp-2">
                       {lang === "hi" ? act.titleHi : act.titleEn}

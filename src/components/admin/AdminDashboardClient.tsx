@@ -21,6 +21,7 @@ import {
 import { RishikunjLogo } from "@/components/ui/RishikunjLogo";
 import { RishikunjLoader } from "@/components/ui/RishikunjLoader";
 import { ACTIVITY_CATEGORIES, type ActivityCategory } from "@/lib/validation";
+import { formatDisplayDate } from "@/lib/date";
 import type {
   ActivityItem,
   BloodDonorRecord,
@@ -871,7 +872,7 @@ export function AdminDashboardClient({
                           )}
                           <div className="min-w-0">
                             <div className="text-xs text-slate-500">
-                              {a.category} • {a.date}
+                              {a.category} • {formatDisplayDate(a.date)}
                             </div>
                             <div className="font-bold text-[#0f294a]">
                               {a.titleEn}
@@ -1032,7 +1033,7 @@ export function AdminDashboardClient({
                             {g.titleEn}
                           </div>
                           <div className="text-xs text-slate-500">
-                            {g.category} • {g.date}
+                            {g.category} • {formatDisplayDate(g.date)}
                           </div>
                         </div>
                       </div>
