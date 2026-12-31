@@ -4,11 +4,13 @@ import { Activity } from "@/models/Activity";
 import { GalleryImage } from "@/models/GalleryImage";
 
 function parseDataUrl(dataUrl: string): { mime: string; buffer: Buffer } | null {
-  const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+  const match = dataUrl.match(
+    /^data:(image\/[a-zA-Z0-9.+-]+)(?:;[a-zA-Z0-9=_-]+)*;base64,([\s\S]+)$/
+  );
   if (!match) return null;
   return {
     mime: match[1],
-    buffer: Buffer.from(match[2], "base64"),
+    buffer: Buffer.from(match[2].replace(/\s+/g, ""), "base64"),
   };
 }
 
@@ -58,7 +60,7 @@ export async function GET(
         status: 200,
         headers: {
           "Content-Type": parsed.mime,
-          "Cache-Control": "public, max-age=31536000, immutable",
+          "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable",
         },
       });
     }
