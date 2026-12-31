@@ -157,27 +157,27 @@ export function RishikunjAnimatedLogo({
             />
           </g>
 
-          {/* Short beveled upper bar sitting snugly above ऋषिकुञ्ज */}
+          {/* Short beveled upper bar aligned with Devanagari shirorekha */}
           <rect
             x="48"
-            y="45"
+            y="47"
             width="264"
-            height="6.5"
-            rx="3.25"
+            height="6"
+            rx="3"
             fill={`url(#${barId})`}
             stroke="#FFE29A"
             strokeWidth="1"
             filter={`url(#${shadowId})`}
           />
 
-          {/* Main 3D embossed lettering */}
+          {/* Main 3D embossed lettering rendered over bar so 'ि' matra arches cleanly above */}
           <text
             x="180"
-            y="84"
+            y="81"
             textAnchor="middle"
             fontFamily="'Noto Sans Devanagari', sans-serif"
             fontWeight="900"
-            fontSize="51"
+            fontSize="52"
             fill={`url(#${saffronId})`}
             stroke="#FFE6A8"
             strokeWidth="1.2"

@@ -308,13 +308,13 @@ export function RishikunjLoader({
             />
           </g>
 
-          {/* Short beveled upper bar */}
+          {/* Short beveled upper bar aligned with Devanagari shirorekha */}
           <rect
             x="48"
-            y="45"
+            y="47"
             width="264"
-            height="6.5"
-            rx="3.25"
+            height="6"
+            rx="3"
             fill={`url(#${saffronGradId})`}
             stroke="#E8B34D"
             strokeWidth="1.1"
@@ -323,11 +323,11 @@ export function RishikunjLoader({
           {/* Main 3D embossed lettering */}
           <text
             x="180"
-            y="84"
+            y="81"
             textAnchor="middle"
             fontFamily="'Noto Sans Devanagari', sans-serif"
             fontWeight="900"
-            fontSize="51"
+            fontSize="52"
             fill={`url(#${saffronGradId})`}
             stroke="#FFE6A8"
             strokeWidth="1.2"
