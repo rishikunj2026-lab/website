@@ -320,17 +320,17 @@ export function RishikunjLoader({
             strokeWidth="1.2"
           />
 
-          {/* Main lettering */}
+          {/* Main 3D embossed lettering */}
           <text
             x="180"
-            y="88"
+            y="89"
             textAnchor="middle"
             fontFamily="'Noto Sans Devanagari', sans-serif"
             fontWeight="900"
-            fontSize="48"
+            fontSize="49"
             fill={`url(#${saffronGradId})`}
-            stroke="#FFE0A3"
-            strokeWidth="0.7"
+            stroke="#FFE6A8"
+            strokeWidth="1.2"
             paintOrder="stroke fill"
             letterSpacing="0.5"
             filter={`url(#${shadowId})`}
