@@ -247,102 +247,85 @@ export function RishikunjLoader({
         </g>
 
         {/* Centered Rishikunj Logo */}
-        <g transform="translate(49, 102) scale(0.45)">
+        <g transform="translate(49, 95) scale(0.162)">
+          {/* Lotus Petals under Flame */}
+          <g
+            fill={`url(#${goldGradId})`}
+            stroke="#7D4B04"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          >
+            <path d="M500 198 C484 170, 486 144, 500 128 C514 144, 516 170, 500 198 Z" />
+            <path d="M492 200 C464 180, 456 156, 466 138 C482 148, 492 170, 492 200 Z" />
+            <path d="M508 200 C536 180, 544 156, 534 138 C518 148, 508 170, 508 200 Z" />
+            <path d="M484 202 C446 192, 428 174, 434 156 C455 162, 474 178, 484 202 Z" />
+            <path d="M516 202 C554 192, 572 174, 566 156 C545 162, 526 178, 516 202 Z" />
+          </g>
+
           {/* Gentle flame animation */}
           <g>
             <animateTransform
               attributeName="transform"
               type="translate"
-              values="0 0; 0 -2; 0 0"
+              values="0 0; 0 -4; 0 0"
               dur="2.2s"
               repeatCount="indefinite"
             />
             <path
-              d="M180 4C185 13 190 19 190 25C190 31 185.5 35 180 35C174.5 35 170 31 170 25C170 19 175 13 180 4Z"
-              fill={`url(#${flameGradId})`}
-              stroke="#D97706"
-              strokeWidth="0.9"
-            />
-            <path
-              d="M180 13C182.5 18 184.5 21 184.5 24.5C184.5 27.5 182.5 30 180 30C177.5 30 175.5 27.5 175.5 24.5C175.5 21 177.5 18 180 13Z"
-              fill="#FFFCE5"
-            />
-          </g>
-
-          {/* Golden decorative petals */}
-          <g fill={`url(#${goldGradId})`} stroke="#C17A13" strokeWidth="0.7">
-            <path d="M180 28C184 34 185 40 180 45C175 40 176 34 180 28Z" />
-            <path d="M178 44C170 40 165 34 166 28C172 30 177 36 178 44Z" />
-            <path d="M182 44C190 40 195 34 194 28C188 30 183 36 182 44Z" />
-            <path d="M176 45C166 44 159 39 158 33C165 34 172 39 176 45Z" />
-            <path d="M184 45C194 44 201 39 202 33C195 34 188 39 184 45Z" />
-          </g>
-
-          {/* Upper ornaments */}
-          <g stroke={`url(#${goldGradId})`} strokeWidth="2" strokeLinecap="round">
-            <path d="M148 34C132 24 114 26 104 35C116 32 132 34 148 38" />
-            <path d="M212 34C228 24 246 26 256 35C244 32 228 34 212 38" />
-          </g>
-
-          {/* Side floral details */}
-          <g>
-            <path
-              d="M48 49C34 45 24 49 18 57C28 57 38 55 48 49Z"
-              fill={`url(#${goldGradId})`}
-              stroke="#D48A16"
-              strokeWidth="0.7"
-            />
-            <path
-              d="M48 49C36 39 28 37 22 39C30 43 38 47 48 49Z"
+              d="M500 32 C526 70, 542 104, 532 136 C524 158, 512 168, 500 168 C488 168, 476 158, 468 136 C458 104, 474 70, 500 32 Z"
               fill={`url(#${saffronGradId})`}
+              stroke="#9A4500"
+              strokeWidth="2.5"
             />
             <path
-              d="M312 49C326 45 336 49 342 57C332 57 322 55 312 49Z"
-              fill={`url(#${goldGradId})`}
-              stroke="#D48A16"
-              strokeWidth="0.7"
-            />
-            <path
-              d="M312 49C324 39 332 37 338 39C330 43 322 47 312 49Z"
-              fill={`url(#${saffronGradId})`}
+              d="M500 72 C513 96, 518 118, 512 136 C508 146, 504 150, 500 150 C496 150, 492 146, 488 136 C482 118, 487 96, 500 72 Z"
+              fill="#FFF7D6"
             />
           </g>
 
-          {/* Short beveled upper bar aligned with Devanagari shirorekha */}
+          {/* Horizontal Bar */}
           <rect
-            x="48"
-            y="47"
-            width="264"
-            height="6"
-            rx="3"
+            x="228"
+            y="198"
+            width="544"
+            height="18"
+            rx="9"
             fill={`url(#${saffronGradId})`}
-            stroke="#E8B34D"
-            strokeWidth="1.1"
+            stroke="#8A4200"
+            strokeWidth="2"
           />
 
-          {/* Main 3D embossed lettering */}
+          {/* Left & Right Leaf Tips (outline only) */}
+          <g
+            fill="none"
+            stroke={`url(#${goldGradId})`}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M228 207 C192 182, 158 178, 134 188 C162 198, 192 205, 228 207 Z" />
+            <path d="M228 207 C192 232, 158 236, 134 226 C162 216, 192 209, 228 207 Z" />
+            <path d="M772 207 C808 182, 842 178, 866 188 C838 198, 808 205, 772 207 Z" />
+            <path d="M772 207 C808 232, 842 236, 866 226 C838 216, 808 209, 772 207 Z" />
+          </g>
+
+          {/* Devanagari Title */}
           <text
-            x="180"
-            y="81"
+            x="500"
+            y="344"
             textAnchor="middle"
-            fontFamily="'Noto Sans Devanagari', sans-serif"
-            fontWeight="900"
-            fontSize="52"
+            fontFamily="'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Aparajita', 'Mangal', sans-serif"
+            fontWeight="800"
+            fontSize="138"
+            letterSpacing="2"
             fill={`url(#${saffronGradId})`}
-            stroke="#FFE6A8"
-            strokeWidth="1.2"
+            stroke="#7E3500"
+            strokeWidth="3.5"
             paintOrder="stroke fill"
-            letterSpacing="0.5"
             filter={`url(#${shadowId})`}
           >
             ऋषिकुञ्ज
           </text>
-
-          {/* Bottom ornaments */}
-          <g stroke={`url(#${goldGradId})`} strokeWidth="1.8" strokeLinecap="round">
-            <path d="M138 100C122 106 102 104 92 96C104 98 122 98 138 96" />
-            <path d="M222 100C238 106 258 104 268 96C256 98 238 98 222 96" />
-          </g>
         </g>
       </svg>
     </div>
