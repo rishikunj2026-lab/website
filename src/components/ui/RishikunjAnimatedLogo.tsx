@@ -16,7 +16,6 @@ export function RishikunjAnimatedLogo({
   const goldId = `rkGold-${uid}`;
   const flameId = `rkFlame-${uid}`;
   const haloId = `rkHalo-${uid}`;
-  const lineId = `rkLine-${uid}`;
   const shadowId = `rkShadow-${uid}`;
 
   return (
@@ -29,7 +28,7 @@ export function RishikunjAnimatedLogo({
 
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
         <svg
-          viewBox="0 0 360 116"
+          viewBox="0 0 360 112"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
@@ -72,15 +71,6 @@ export function RishikunjAnimatedLogo({
               <stop offset="60%" stopColor="#F5B52E" stopOpacity="0.18" />
               <stop offset="100%" stopColor="#F5B52E" stopOpacity="0" />
             </radialGradient>
-
-            {/* Subtle tapering bottom rule */}
-            <linearGradient id={lineId} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#D97706" stopOpacity="0" />
-              <stop offset="22%" stopColor="#E98A08" stopOpacity="0.7" />
-              <stop offset="50%" stopColor="#F5B52E" stopOpacity="0.95" />
-              <stop offset="78%" stopColor="#E98A08" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-            </linearGradient>
 
             {/* Dimensional bevel shadow */}
             <filter id={shadowId} x="-15%" y="-25%" width="130%" height="160%">
@@ -145,35 +135,35 @@ export function RishikunjAnimatedLogo({
           {/* Side floral leaf details */}
           <g>
             <path
-              d="M42 52C28 48 18 52 12 60C22 60 32 58 42 52Z"
+              d="M48 49C34 45 24 49 18 57C28 57 38 55 48 49Z"
               fill={`url(#${goldId})`}
               stroke="#B47212"
               strokeWidth="0.7"
             />
             <path
-              d="M42 52C30 42 22 40 16 42C24 46 32 50 42 52Z"
+              d="M48 49C36 39 28 37 22 39C30 43 38 47 48 49Z"
               fill={`url(#${saffronId})`}
             />
 
             <path
-              d="M318 52C332 48 342 52 348 60C338 60 328 58 318 52Z"
+              d="M312 49C326 45 336 49 342 57C332 57 322 55 312 49Z"
               fill={`url(#${goldId})`}
               stroke="#B47212"
               strokeWidth="0.7"
             />
             <path
-              d="M318 52C330 42 338 40 344 42C336 46 328 50 318 52Z"
+              d="M312 49C324 39 332 37 338 39C330 43 322 47 312 49Z"
               fill={`url(#${saffronId})`}
             />
           </g>
 
-          {/* Central beveled ornamental bar */}
+          {/* Short beveled upper bar sitting snugly above ऋषिकुञ्ज */}
           <rect
-            x="40"
+            x="48"
             y="45"
-            width="280"
-            height="7.5"
-            rx="3.75"
+            width="264"
+            height="6.5"
+            rx="3.25"
             fill={`url(#${barId})`}
             stroke="#FFE29A"
             strokeWidth="1"
@@ -183,11 +173,11 @@ export function RishikunjAnimatedLogo({
           {/* Main 3D embossed lettering */}
           <text
             x="180"
-            y="89"
+            y="84"
             textAnchor="middle"
             fontFamily="'Noto Sans Devanagari', sans-serif"
             fontWeight="900"
-            fontSize="49"
+            fontSize="51"
             fill={`url(#${saffronId})`}
             stroke="#FFE6A8"
             strokeWidth="1.2"
@@ -200,19 +190,9 @@ export function RishikunjAnimatedLogo({
 
           {/* Bottom crescent ornaments */}
           <g stroke={`url(#${goldId})`} strokeWidth="1.9" strokeLinecap="round">
-            <path d="M138 100C122 106 102 104 92 96C104 98 122 98 138 96" />
-            <path d="M222 100C238 106 258 104 268 96C256 98 238 98 222 96" />
+            <path d="M138 98C122 104 102 102 92 94C104 96 122 96 138 94" />
+            <path d="M222 98C238 104 258 102 268 94C256 96 238 96 222 94" />
           </g>
-
-          {/* Delicate tapering golden base rule */}
-          <rect
-            x="55"
-            y="109"
-            width="250"
-            height="2.2"
-            rx="1.1"
-            fill={`url(#${lineId})`}
-          />
         </svg>
       </div>
     </div>

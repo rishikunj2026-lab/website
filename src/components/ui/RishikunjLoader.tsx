@@ -287,47 +287,47 @@ export function RishikunjLoader({
           {/* Side floral details */}
           <g>
             <path
-              d="M42 52C28 48 18 52 12 60C22 60 32 58 42 52Z"
+              d="M48 49C34 45 24 49 18 57C28 57 38 55 48 49Z"
               fill={`url(#${goldGradId})`}
               stroke="#D48A16"
               strokeWidth="0.7"
             />
             <path
-              d="M42 52C30 42 22 40 16 42C24 46 32 50 42 52Z"
+              d="M48 49C36 39 28 37 22 39C30 43 38 47 48 49Z"
               fill={`url(#${saffronGradId})`}
             />
             <path
-              d="M318 52C332 48 342 52 348 60C338 60 328 58 318 52Z"
+              d="M312 49C326 45 336 49 342 57C332 57 322 55 312 49Z"
               fill={`url(#${goldGradId})`}
               stroke="#D48A16"
               strokeWidth="0.7"
             />
             <path
-              d="M318 52C330 42 338 40 344 42C336 46 328 50 318 52Z"
+              d="M312 49C324 39 332 37 338 39C330 43 322 47 312 49Z"
               fill={`url(#${saffronGradId})`}
             />
           </g>
 
-          {/* Central ornamental line */}
+          {/* Short beveled upper bar */}
           <rect
-            x="40"
+            x="48"
             y="45"
-            width="280"
-            height="7"
-            rx="3.5"
+            width="264"
+            height="6.5"
+            rx="3.25"
             fill={`url(#${saffronGradId})`}
             stroke="#E8B34D"
-            strokeWidth="1.2"
+            strokeWidth="1.1"
           />
 
           {/* Main 3D embossed lettering */}
           <text
             x="180"
-            y="89"
+            y="84"
             textAnchor="middle"
             fontFamily="'Noto Sans Devanagari', sans-serif"
             fontWeight="900"
-            fontSize="49"
+            fontSize="51"
             fill={`url(#${saffronGradId})`}
             stroke="#FFE6A8"
             strokeWidth="1.2"
