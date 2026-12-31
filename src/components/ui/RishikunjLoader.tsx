@@ -269,50 +269,22 @@ export function RishikunjLoader({
             />
           </g>
 
-          {/* Golden decorative petals */}
-          <g fill={`url(#${goldGradId})`} stroke="#C17A13" strokeWidth="0.7">
-            <path d="M180 28C184 34 185 40 180 45C175 40 176 34 180 28Z" />
-            <path d="M178 44C170 40 165 34 166 28C172 30 177 36 178 44Z" />
-            <path d="M182 44C190 40 195 34 194 28C188 30 183 36 182 44Z" />
-            <path d="M176 45C166 44 159 39 158 33C165 34 172 39 176 45Z" />
-            <path d="M184 45C194 44 201 39 202 33C195 34 188 39 184 45Z" />
+          {/* Lotus petals */}
+          <g fill={`url(#${goldGradId})`} stroke="#B47B19" strokeWidth="0.65">
+            <path d="M180 28 C185 34 185 40 180 45 C175 40 175 34 180 28Z" />
+            <path d="M178 44 C169 40 164 34 166 28 C173 31 177 37 178 44Z" />
+            <path d="M182 44 C191 40 196 34 194 28 C187 31 183 37 182 44Z" />
+            <path d="M176 45 C166 45 160 40 158 34 C166 35 172 40 176 45Z" />
+            <path d="M184 45 C194 45 200 40 202 34 C194 35 188 40 184 45Z" />
           </g>
 
-          {/* Upper ornaments */}
-          <g stroke={`url(#${goldGradId})`} strokeWidth="2" strokeLinecap="round">
-            <path d="M148 34C132 24 114 26 104 35C116 32 132 34 148 38" />
-            <path d="M212 34C228 24 246 26 256 35C244 32 228 34 212 38" />
+          {/* Separate side leaves */}
+          <g fill={`url(#${goldGradId})`} stroke="#B47B19" strokeWidth="0.65">
+            <path d="M66 49 C52 44 39 47 32 55 C44 56 56 54 66 49Z" />
+            <path d="M294 49 C308 44 321 47 328 55 C316 56 304 54 294 49Z" />
           </g>
 
-          {/* Side floral details */}
-          <g>
-            <g transform="translate(18, 0)">
-              <path
-                d="M48 49C34 45 24 49 18 57C28 57 38 55 48 49Z"
-                fill={`url(#${goldGradId})`}
-                stroke="#D48A16"
-                strokeWidth="0.7"
-              />
-              <path
-                d="M48 49C36 39 28 37 22 39C30 43 38 47 48 49Z"
-                fill={`url(#${saffronGradId})`}
-              />
-            </g>
-            <g transform="translate(-18, 0)">
-              <path
-                d="M312 49C326 45 336 49 342 57C332 57 322 55 312 49Z"
-                fill={`url(#${goldGradId})`}
-                stroke="#D48A16"
-                strokeWidth="0.7"
-              />
-              <path
-                d="M312 49C324 39 332 37 338 39C330 43 322 47 312 49Z"
-                fill={`url(#${saffronGradId})`}
-              />
-            </g>
-          </g>
-
-          {/* Short beveled upper bar aligned with Devanagari shirorekha */}
+          {/* Main decorative divider */}
           <rect
             x="66"
             y="47"
@@ -320,33 +292,29 @@ export function RishikunjLoader({
             height="6"
             rx="3"
             fill={`url(#${saffronGradId})`}
-            stroke="#E8B34D"
-            strokeWidth="1.1"
+            stroke="#FFE2A0"
+            strokeWidth="0.8"
+            filter={`url(#${shadowId})`}
           />
 
-          {/* Main 3D embossed lettering */}
+          {/* Brand name */}
           <text
             x="180"
-            y="81"
+            y="82"
             textAnchor="middle"
             fontFamily="'Noto Sans Devanagari', sans-serif"
             fontWeight="900"
             fontSize="52"
             fill={`url(#${saffronGradId})`}
-            stroke="#FFE6A8"
-            strokeWidth="1.2"
+            stroke="#FFE7B2"
+            strokeWidth="1"
+            strokeLinejoin="round"
             paintOrder="stroke fill"
-            letterSpacing="0.5"
+            letterSpacing="0.2"
             filter={`url(#${shadowId})`}
           >
             ऋषिकुञ्ज
           </text>
-
-          {/* Bottom ornaments */}
-          <g stroke={`url(#${goldGradId})`} strokeWidth="1.8" strokeLinecap="round">
-            <path d="M138 100C122 106 102 104 92 96C104 98 122 98 138 96" />
-            <path d="M222 100C238 106 258 104 268 96C256 98 238 98 222 96" />
-          </g>
         </g>
       </svg>
     </div>
