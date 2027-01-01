@@ -49,13 +49,11 @@ export function RishikunjAnimatedLogo({
             </linearGradient>
           </defs>
 
-          {/* Sun arcs */}
           <g fill="none" stroke="#F2B53C" strokeWidth="10" strokeLinecap="round">
             <path d="M320,165 C345,110 400,68 468,58" />
             <path d="M550,58 C618,68 670,110 693,165" />
           </g>
 
-          {/* Sun rays */}
           <g stroke="#F5C24A" strokeWidth="6" strokeLinecap="round">
             <line x1="227" y1="137" x2="287" y2="154" />
             <line x1="247" y1="97" x2="300" y2="130" />
@@ -71,27 +69,6 @@ export function RishikunjAnimatedLogo({
             <line x1="781" y1="138" x2="712" y2="155" />
           </g>
 
-          {/* Left leaves */}
-          <g fill={`url(#${goldId})`} stroke="#C98520" strokeWidth="2">
-            <path d="M52,146 C110,143 150,180 170,222 C125,225 78,195 52,146Z" />
-            <path d="M143,149 C163,165 168,190 163,212 C145,195 138,172 143,149Z" />
-            <path d="M38,257 C70,222 130,215 177,233 C140,265 85,275 38,257Z" />
-          </g>
-
-          {/* Right leaves */}
-          <g fill={`url(#${goldId})`} stroke="#C98520" strokeWidth="2">
-            <path d="M966,142 C908,142 870,180 854,222 C900,222 948,195 966,142Z" />
-            <path d="M876,150 C857,166 850,190 856,212 C873,196 881,173 876,150Z" />
-            <path d="M982,261 C950,224 895,215 848,232 C885,265 935,277 982,261Z" />
-          </g>
-
-          {/* Leaf veins */}
-          <g fill="none" stroke="#FFF1C4" strokeWidth="3" strokeLinecap="round">
-            <path d="M67,254 Q115,232 170,233" />
-            <path d="M953,256 Q905,232 854,232" />
-          </g>
-
-          {/* Flame */}
           <g>
             <animateTransform
               attributeName="transform"
@@ -112,7 +89,6 @@ export function RishikunjAnimatedLogo({
             />
           </g>
 
-          {/* Lotus */}
           <g fill={`url(#${goldId})`} stroke="#B9761A" strokeWidth="2.5">
             <path d="M504,171 C468,170 438,148 428,122 C460,125 493,142 504,171Z" />
             <path d="M514,171 C550,170 580,150 590,124 C558,126 525,142 514,171Z" />
@@ -121,13 +97,6 @@ export function RishikunjAnimatedLogo({
             <path d="M509,108 C524,130 525,152 509,172 C493,152 494,130 509,108Z" />
           </g>
 
-          {/* Swoosh */}
-          <g fill={`url(#${goldId})`}>
-            <path d="M99,279 C190,318 340,335 498,300 L501,315 C350,348 185,336 99,279Z" />
-            <path d="M590,283 C700,262 800,280 880,335 C790,298 700,289 590,303Z" />
-          </g>
-
-          {/* Name: ऋषिकुञ्ज */}
           <path
             fill={`url(#${wordId})`}
             fillRule="evenodd"
