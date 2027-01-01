@@ -47,7 +47,7 @@ export function RishikunjImage({
       const t = setTimeout(() => setLoaded(true), 0);
       return () => clearTimeout(t);
     }
-    const safety = setTimeout(() => setLoaded(true), 4000);
+    const safety = setTimeout(() => setLoaded(true), 2000);
     return () => clearTimeout(safety);
   }, [effectiveSrc]);
 

@@ -56,6 +56,7 @@ export const metadata: Metadata = {
   creator: "Rishikunj",
   publisher: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla",
   category: "Non-profit Organization",
+  applicationName: "Rishikunj",
   robots: {
     index: true,
     follow: true,
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
     locale: "hi_IN",
     alternateLocale: ["en_IN"],
     url: ORG_CONFIG.siteUrl,
-    siteName: "Rishikunj (ऋषिकुञ्ज)",
+    siteName: "Rishikunj",
     title: "Rishikunj (ऋषिकुञ्ज) — Social Service Organization, Sandla (MP)",
     description:
       "Vedic education, voluntary blood donation, environmental conservation, cleanliness & health drives, Gau Seva, and Dharmik anushthan in Sandla, District Dhar, MP.",

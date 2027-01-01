@@ -5,7 +5,7 @@ export type SupportedLanguage = "en" | "hi";
  * Set NEXT_PUBLIC_DEFAULT_LANG="hi" or "en" in environment variables.
  */
 export const DEFAULT_LANGUAGE: SupportedLanguage =
-  process.env.NEXT_PUBLIC_DEFAULT_LANG === "hi" ? "hi" : "en";
+  process.env.NEXT_PUBLIC_DEFAULT_LANG === "en" ? "en" : "hi";
 
 /**
  * Central organization configuration with verified facts and clearly marked

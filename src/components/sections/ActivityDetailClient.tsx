@@ -33,6 +33,7 @@ export function ActivityDetailClient({ activity }: { activity: ActivityItem }) {
                 src={activity.imageUrl || "/images/community.svg"}
                 alt={title}
                 fill
+                priority
                 className="object-cover"
               />
               {activity.isDemo && (

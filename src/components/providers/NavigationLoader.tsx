@@ -69,10 +69,10 @@ function NavigationLoaderInner() {
         clearTimers();
         delayTimerRef.current = setTimeout(() => {
           setNavigatingFrom(currentUrl);
-        }, 120);
+        }, 250);
         safetyTimerRef.current = setTimeout(() => {
           setNavigatingFrom(null);
-        }, 6000);
+        }, 2500);
       } catch {
         // Ignore malformed URLs
       }
