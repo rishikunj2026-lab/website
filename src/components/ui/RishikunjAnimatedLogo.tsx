@@ -15,17 +15,18 @@ export function RishikunjAnimatedLogo({
   const wordId = `rk-word-${uid}`;
 
   return (
-    <div className={`relative flex items-center justify-center ${className}`}>
+    <div className={`relative flex items-center justify-start ${className}`}>
       {/* Subtle warm golden radial glow */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -inset-x-2 inset-y-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,181,46,0.16),transparent_70%)] opacity-85 transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      <div className="relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
+      <div className="relative w-full h-full flex items-center justify-start transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="184 12 664 316"
+          preserveAspectRatio="xMinYMid meet"
           fill="none"
           role="img"
           aria-label="ऋषिकुञ्ज"
