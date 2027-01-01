@@ -18,6 +18,7 @@ export function Header() {
     { href: "/about", label: t.nav.about },
     { href: "/activities", label: t.nav.activities },
     { href: "/blood-donation", label: t.nav.bloodDonation },
+    { href: "/environment", label: t.nav.environment },
     { href: "/gallery", label: t.nav.gallery },
     { href: "/volunteer", label: t.nav.volunteer },
     { href: "/contact", label: t.nav.contact },

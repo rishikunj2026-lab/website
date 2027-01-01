@@ -11,6 +11,7 @@ export const en = {
     about: "About Us",
     activities: "Activities",
     bloodDonation: "Blood Donation",
+    environment: "Environment",
     gallery: "Gallery",
     volunteer: "Join / Volunteer",
     contact: "Contact",
@@ -316,6 +317,90 @@ export const en = {
     successTitle: "Message Sent Successfully",
     successMessage:
       "Thank you for contacting Rishikunj. Your message has been recorded and our team will review it.",
+  },
+  environmentPage: {
+    badge: "Environment & Cleanliness",
+    pageTitle: "“Vriksho Rakshati Rakshitah” — Protecting Nature Protects Life",
+    pageSubtitle:
+      "Come, let us join hands with Rishikunj to protect our environment — building a clean, green, and new India through tree plantation, cleanliness (Swachhta), water conservation, and compassion for all living beings.",
+    primaryCta: "Join Our Drive",
+    secondaryCta: "View Eco Activities",
+    pillarsHeading: "6 Practical Environmental Actions",
+    pillarsSubtitle:
+      "Protecting our environment doesn't require big budgets—just consistent, practical habits at home and in the neighborhood.",
+    pillars: [
+      {
+        title: "Tree Plantation & Sapling Care",
+        subtitle: "Plant & Nurture Until It Grows",
+        desc: "Planting hardy local trees like Neem, Peepal, Banyan, Amla, Mango, and Jamun—and caring for them until they survive on their own.",
+        points: [
+          "Planting native saplings along schools, roadsides, temples, ponds, and open spaces",
+          "Using simple bamboo or mesh tree guards and regular watering",
+          "Planting at least 1 sapling on birthdays, anniversaries, or family events",
+        ],
+      },
+      {
+        title: "Cleanliness & Reducing Plastic",
+        subtitle: "Clean Neighborhoods, Less Polythene",
+        desc: "Cutting down single-use polythene bags and organizing simple, regular community cleanliness drives.",
+        points: [
+          "Joining neighborhood Swachhta (cleanliness) drives for streets and drains",
+          "Carrying a cloth or jute bag whenever visiting the market",
+          "Using biodegradable leaf-plates (pattal-dona) instead of plastic at events",
+        ],
+      },
+      {
+        title: "Saving Water & Rainwater Soak Pits",
+        subtitle: "Every Drop Counts",
+        desc: "Stopping everyday water waste at home and using simple soak pits to let rainwater recharge the ground.",
+        points: [
+          "Fixing leaking taps and preventing water overflow at home and public taps",
+          "Channeling roof or courtyard rainwater into a simple ground soak pit",
+          "Keeping village ponds, wells, and water sources free from garbage",
+        ],
+      },
+      {
+        title: "Home Composting & No Trash Burning",
+        subtitle: "Clean Air & Fertile Soil",
+        desc: "Avoiding open trash burning and turning kitchen scraps, dry leaves, and cow dung into simple natural compost.",
+        points: [
+          "Never burning plastic, polythene, or dry waste in the open",
+          "Making simple compost at home from kitchen waste, leaves, and cow dung",
+          "Planting trees along farm borders to protect soil moisture",
+        ],
+      },
+      {
+        title: "Caring for Birds, Cows & Animals",
+        subtitle: "Compassion for All Living Beings",
+        desc: "Ensuring safe water, food, and plastic-free surroundings for birds, cows, and local animals.",
+        points: [
+          "Keeping clay water bowls (sakore) and grain for birds during summer",
+          "Disposing of waste properly so cows and animals never eat plastic bags",
+          "Avoiding unnecessary tree cutting and protecting bird nests",
+        ],
+      },
+      {
+        title: "Eco-Friendly Festivals & Awareness",
+        subtitle: "Green Habits for Every Generation",
+        desc: "Celebrating festivals cleanly and involving children and youth in simple nature-care habits.",
+        points: [
+          "Using clay idols, natural colors, and keeping festival noise low",
+          "Growing Tulsi, Giloy, and flowering plants in home courtyards",
+          "Involving students and youth once a month in local clean-up or plantation",
+        ],
+      },
+    ],
+    pledgeTitle: "Join Rishikunj's Campaign Today to Protect the Environment",
+    pledgeSubtitle:
+      "Caring for nature starts with small, practical habits in every household.",
+    pledgeItems: [
+      "Always carry a cloth or jute bag when going to the market",
+      "Plant at least 2 local saplings a year and water them until they grow strong",
+      "Keep wet and dry waste separate and never burn plastic or trash",
+      "Stop tap leaks and avoid wasting clean water during daily chores",
+      "Keep a clay water bowl for birds on your roof or courtyard in summer",
+      "Give 1–2 hours a month to a local cleanliness or plantation drive",
+    ],
   },
   footer: {
     description:

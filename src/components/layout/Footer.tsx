@@ -60,6 +60,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/environment"
+                  className="hover:text-white transition-colors"
+                >
+                  {t.nav.environment}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/gallery"
                   className="hover:text-white transition-colors"
                 >
