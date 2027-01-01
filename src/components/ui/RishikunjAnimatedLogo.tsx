@@ -26,12 +26,10 @@ export function RishikunjAnimatedLogo({
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="184 12 664 316"
-          width="220"
-          height="105"
           fill="none"
           role="img"
           aria-label="ऋषिकुञ्ज"
-          className="w-auto max-w-[220px] h-auto block"
+          className="w-full h-full"
         >
           <defs>
             <linearGradient id={goldId} x1="0" y1="0" x2="0" y2="1">
