@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ArrowRight,
   Leaf,
+  Quote,
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
@@ -106,6 +107,40 @@ export default function EnvironmentPage() {
       </section>
 
       <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        {/* Inspiring Quotes & Green Slogans */}
+        <div className="rounded-3xl bg-gradient-to-br from-[#FFFDF8] to-[#FFF8EA] border border-[#F5B52E]/45 p-6 sm:p-10">
+          <div className="max-w-3xl mb-7">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#142C4C] mb-2">
+              {env.quotesHeading}
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              {env.quotesSubtitle}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5">
+            {env.quotes.map((item, idx) => (
+              <div
+                key={idx}
+                className="relative rounded-2xl bg-white border border-[#F5B52E]/35 p-6 shadow-xs hover:shadow-md transition-shadow"
+              >
+                <div className="flex items-start justify-between gap-3 mb-2.5">
+                  <Quote className="w-6 h-6 text-[#E98A08] shrink-0" />
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[#C65308] text-xs font-bold">
+                    {item.source}
+                  </span>
+                </div>
+                <p className="text-lg sm:text-xl font-extrabold text-[#142C4C] leading-snug mb-2">
+                  {item.quote}
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {item.meaning}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* 6 Practical Environmental Action Pillars */}
         <div>
           <div className="max-w-3xl mb-8">

@@ -391,6 +391,35 @@ export const en = {
       },
     ],
     pledgeTitle: "Join Rishikunj's Campaign Today to Protect the Environment",
+    quotesHeading: "Inspiring Quotes & Green Slogans",
+    quotesSubtitle:
+      "Timeless Vedic wisdom and community slogans reminding us of our shared duty toward nature and cleanliness.",
+    quotes: [
+      {
+        quote: "“Mata Bhumih Putro'ham Prithivyah”",
+        source: "Atharvaveda",
+        meaning:
+          "The Earth is our mother and we are her children; protecting her is our sacred duty.",
+      },
+      {
+        quote: "“Every Tree Planted Today Is Tomorrow’s Breath of Life.”",
+        source: "Community Call",
+        meaning:
+          "Every sapling we plant today is a gift of pure air and shade for future generations.",
+      },
+      {
+        quote: "“Clean Village, Healthy Society — The Dawn of a New India.”",
+        source: "Swachhta Pledge",
+        meaning:
+          "Clean lanes and avoiding single-use plastic form the foundation of a healthy community.",
+      },
+      {
+        quote: "“One Tree in Your Family's Name”",
+        source: "Green Tradition",
+        meaning:
+          "Plant at least one native sapling on birthdays, anniversaries, or in loving memory of elders.",
+      },
+    ],
     pledgeSubtitle:
       "Caring for nature starts with small, practical habits in every household.",
     pledgeItems: [

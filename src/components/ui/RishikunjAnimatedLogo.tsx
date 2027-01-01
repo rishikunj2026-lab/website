@@ -19,10 +19,10 @@ export function RishikunjAnimatedLogo({
       {/* Subtle warm golden radial glow */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-2 inset-y-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,181,46,0.16),transparent_70%)] opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-x-2 inset-y-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,181,46,0.16),transparent_70%)] opacity-85"
       />
 
-      <div className="relative h-full w-auto flex items-center justify-start transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
+      <div className="relative h-full w-auto flex items-center justify-start">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="184 12 664 316"
