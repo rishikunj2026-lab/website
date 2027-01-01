@@ -6,7 +6,7 @@ import React, { useId } from "react";
  * Custom vector SVG wordmark for Rishikunj with gentle flame animation.
  */
 export function RishikunjAnimatedLogo({
-  className = "h-12 w-40 sm:h-14 sm:w-48 lg:h-16 lg:w-52",
+  className = "h-12 sm:h-14 lg:h-16 w-auto",
 }: {
   className?: string;
 }) {
@@ -15,14 +15,14 @@ export function RishikunjAnimatedLogo({
   const wordId = `rk-word-${uid}`;
 
   return (
-    <div className={`relative flex items-center justify-start ${className}`}>
+    <div className={`relative inline-flex items-center justify-start ${className}`}>
       {/* Subtle warm golden radial glow */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -inset-x-2 inset-y-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,181,46,0.16),transparent_70%)] opacity-85 transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      <div className="relative w-full h-full flex items-center justify-start transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
+      <div className="relative h-full w-auto flex items-center justify-start transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="184 12 664 316"
@@ -30,7 +30,7 @@ export function RishikunjAnimatedLogo({
           fill="none"
           role="img"
           aria-label="ऋषिकुञ्ज"
-          className="w-full h-full"
+          className="h-full w-auto block"
         >
           <defs>
             <linearGradient id={goldId} x1="0" y1="0" x2="0" y2="1">

@@ -37,7 +37,7 @@ export function Header() {
             className="relative flex items-center shrink-0 mr-2 lg:mr-4 py-1 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E98A08] rounded-lg"
             onClick={() => setMobileOpen(false)}
           >
-            <RishikunjAnimatedLogo className="h-12 w-40 sm:h-14 sm:w-48 lg:h-16 lg:w-52" />
+            <RishikunjAnimatedLogo className="h-12 sm:h-14 lg:h-16 w-auto" />
             <span
               aria-hidden="true"
               className="pointer-events-none absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#E98A08] to-transparent opacity-0 scale-x-0 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-x-100"

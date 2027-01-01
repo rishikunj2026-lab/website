@@ -16,8 +16,8 @@ export function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
           <div className="lg:col-span-2 space-y-3.5">
             <div className="flex flex-col items-start gap-1.5">
-              <Link href="/" className="group inline-block -ml-2">
-                <RishikunjAnimatedLogo className="h-14 w-48" />
+              <Link href="/" className="group inline-block">
+                <RishikunjAnimatedLogo className="h-14 w-auto" />
               </Link>
               <div className="text-xs sm:text-sm text-amber-400 font-semibold">
                 {t.brand.fullName}
