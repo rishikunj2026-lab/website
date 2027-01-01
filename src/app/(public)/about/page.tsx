@@ -58,9 +58,9 @@ export default function AboutPage() {
   return (
     <main className="flex-1 bg-slate-50">
       {/* Page Header & Core Goal */}
-      <section className="bg-[#142C4C] text-white py-10 sm:py-12 border-b-4 border-[#E98A08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2.5">
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-snug">
+      <section className="bg-[#142C4C] text-white py-6 sm:py-8 border-b-4 border-[#E98A08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+          <h1 className="text-xl sm:text-2xl lg:text-[1.75rem] font-extrabold text-white leading-snug">
             {t.about.goalQuote}
           </h1>
           <p className="text-xs sm:text-sm font-bold text-amber-300">
@@ -69,7 +69,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-8 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
         {/* Intro & Purpose Grid */}
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">

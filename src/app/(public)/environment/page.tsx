@@ -68,36 +68,36 @@ export default function EnvironmentPage() {
   return (
     <main className="flex-1 bg-slate-50">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F3D2E] via-[#142C4C] to-[#0B1F38] text-white py-12 sm:py-16 border-b-4 border-[#E98A08]">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F3D2E] via-[#142C4C] to-[#0B1F38] text-white py-6 sm:py-8 border-b-4 border-[#E98A08]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-emerald-400/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl"
         />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-xs sm:text-sm font-bold text-emerald-200">
-            <Trees className="w-4 h-4" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-xs font-bold text-emerald-200">
+            <Trees className="w-3.5 h-3.5" />
             {env.badge}
           </span>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-extrabold leading-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
             {env.pageTitle}
           </h1>
 
-          <p className="text-slate-200 text-base sm:text-lg leading-relaxed max-w-5xl">
+          <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-5xl">
             {env.pageSubtitle}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               href="/volunteer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E98A08] hover:bg-[#d17a05] text-white text-sm font-bold shadow-md transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E98A08] hover:bg-[#d17a05] text-white text-xs sm:text-sm font-bold shadow-md transition-colors"
             >
               <span>{env.primaryCta}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/activities?category=environmental-activities"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-semibold transition-colors"
             >
               <span>{env.secondaryCta}</span>
               <ArrowRight className="w-4 h-4" />
@@ -106,7 +106,7 @@ export default function EnvironmentPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <section className="py-8 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Inspiring Quotes & Green Slogans */}
         <div className="rounded-3xl bg-gradient-to-br from-[#FFFDF8] to-[#FFF8EA] border border-[#F5B52E]/45 p-6 sm:p-10">
           <div className="max-w-3xl mb-7">

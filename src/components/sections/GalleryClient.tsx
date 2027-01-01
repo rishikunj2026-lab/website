@@ -22,13 +22,13 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
   return (
     <>
       <main className="flex-1">
-        <section className="bg-[#0f294a] text-white py-10 sm:py-12 border-b-4 border-[#E98A08]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <section className="bg-[#0f294a] text-white py-6 sm:py-8 border-b-4 border-[#E98A08]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">
+              <h1 className="text-2xl sm:text-3xl font-extrabold mb-1.5">
                 {t.galleryPage.pageTitle}
               </h1>
-              <p className="text-slate-300 max-w-2xl">
+              <p className="text-slate-300 text-sm sm:text-base max-w-3xl">
                 {t.galleryPage.pageSubtitle}
               </p>
             </div>
