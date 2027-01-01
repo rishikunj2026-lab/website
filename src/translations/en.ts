@@ -14,6 +14,7 @@ export const en = {
     environment: "Environment",
     gallery: "Gallery",
     volunteer: "Join / Volunteer",
+    donate: "Donate Us",
     contact: "Contact",
     admin: "Admin",
     donateBloodCta: "Donate Blood",
@@ -430,6 +431,91 @@ export const en = {
       "Keep a clay water bowl for birds on your roof or courtyard in summer",
       "Give 1–2 hours a month to a local cleanliness or plantation drive",
     ],
+  },
+  donatePage: {
+    badge: "Support & Donate",
+    taxBadge: "12A & 80G Registered • Tax Exempt",
+    pageTitle: "Support Rishikunj’s Mission of Seva, Sanskar & Education",
+    pageSubtitle:
+      "Every contribution strengthens Rishikunj’s initiatives in character-building education, Gau Seva, environmental conservation, and social welfare. Registered under Sections 12A & 80G, eligible donors can avail Income Tax deduction benefits.",
+    cert12ATitle: "Section 12A Registered",
+    cert12ADesc:
+      "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti, Sandla is registered under Section 12A of the Income Tax Act as a charitable and educational society.",
+    cert80GTitle: "Section 80G Tax Relief",
+    cert80GDesc:
+      "Contributions are eligible for Income Tax deduction under Section 80G. Share your transaction details and PAN with our office to receive your official 80G tax receipt.",
+    safetyTitle: "Safe & Transparent Giving",
+    safetyDesc:
+      "Never send money to unverified personal numbers or unknown links. Donate only through official society bank accounts, cheque, or verified receipts.",
+    causesHeading: "Where Your Contribution Helps",
+    causesSubtitle:
+      "Your support directly powers these core community welfare initiatives.",
+    causes: [
+      {
+        title: "Education & Vedic Sanskar",
+        desc: "Weekly online Sanatan classes, Satsang, and character-building education for youth and families.",
+      },
+      {
+        title: "Gau Mata Protection & Gaushala",
+        desc: "Providing fodder, clean water, shelter, and care for cows and calves.",
+      },
+      {
+        title: "Environment & Tree Plantation",
+        desc: "Native tree plantation, tree guards, cleanliness drives, and water conservation.",
+      },
+      {
+        title: "Voluntary Blood Donation & Health",
+        desc: "Blood donor awareness, emergency blood coordination, and community health camps.",
+      },
+    ],
+    channelHeading: "Official Bank & UPI Details",
+    channelSubtitle:
+      "Contribute directly via the society's official bank account or UPI QR. (Placeholder details are currently shown until official details are updated.)",
+    bankNameLabel: "Bank Name",
+    branchLabel: "Branch",
+    accountNameLabel: "Account Name",
+    accountNumberLabel: "Account Number",
+    ifscLabel: "IFSC Code",
+    upiLabel: "Official UPI ID",
+    copyLabel: "Copy",
+    copiedLabel: "Copied",
+    qrHeading: "Scan & Pay via UPI",
+    qrNote: "Always verify the official society name in your UPI app before confirming payment.",
+    placeholderBanner:
+      "Note: Placeholder bank & QR details are currently displayed. Official society details will be updated shortly.",
+    orgLabel: "Official Society Name",
+    officialPhonesLabel: "Official Contact Numbers",
+    officialEmailLabel: "Official Email",
+    safetyPoints: [
+      "Always request and retain your official 80G donation receipt",
+      "Make bank transfers (NEFT/IMPS/UPI) or cheques strictly in the official society name",
+      "Donor name, mobile, address, and PAN are required when issuing an 80G certificate",
+    ],
+    antiFraudNote:
+      "Security Notice: Rishikunj never solicits funds through unverified personal numbers or suspicious payment links. Always verify via our official numbers before transferring funds.",
+    formTitle: "Donation & 80G Receipt Inquiry Form",
+    formSubtitle:
+      "Share your details to request verified society bank details or an official 80G tax-exemption receipt.",
+    nameLabel: "Full Name",
+    mobileLabel: "Mobile Number",
+    emailLabel: "Email (For 80G Receipt)",
+    purposeLabel: "Cause / Purpose",
+    purposeOptions: [
+      "General Social Welfare Fund",
+      "Gau Seva & Gaushala",
+      "Education & Sanatan Classes",
+      "Environment & Tree Plantation",
+      "Blood Donation & Health Camps",
+    ],
+    amountLabel: "Intended Contribution (Optional)",
+    panNoteLabel: "80G Receipt Required (Yes / Note)",
+    panNotePlaceholder: "Yes, I would like an 80G receipt",
+    messageLabel: "Message / Details",
+    messagePlaceholder: "Ask for verified bank details or share your 80G receipt request...",
+    submitCta: "Submit Inquiry",
+    successTitle: "Inquiry Received Safely!",
+    successMessage:
+      "Thank you for supporting Rishikunj. Our authorized coordinator will contact you shortly with verified bank details and 80G receipt guidance.",
   },
   footer: {
     description:

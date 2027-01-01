@@ -58,8 +58,11 @@ export async function getPublicActivities(limit?: number): Promise<ActivityItem[
       };
     });
   } catch (err) {
-    console.error("Error fetching activities:", err);
-    return DEMO_ACTIVITIES;
+    console.warn(
+      "[getPublicActivities] MongoDB unavailable, using demo fallback:",
+      err instanceof Error ? err.message : err
+    );
+    return limit ? DEMO_ACTIVITIES.slice(0, limit) : DEMO_ACTIVITIES;
   }
 }
 
@@ -132,7 +135,10 @@ export async function getPublicGallery(limit?: number): Promise<GalleryItem[]> {
       };
     });
   } catch (err) {
-    console.error("Error fetching gallery:", err);
-    return DEMO_GALLERY;
+    console.warn(
+      "[getPublicGallery] MongoDB unavailable, using demo fallback:",
+      err instanceof Error ? err.message : err
+    );
+    return limit ? DEMO_GALLERY.slice(0, limit) : DEMO_GALLERY;
   }
 }

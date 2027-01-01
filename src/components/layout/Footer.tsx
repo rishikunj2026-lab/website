@@ -84,6 +84,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/donate"
+                  className="hover:text-white transition-colors"
+                >
+                  {t.nav.donate}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/admin"
                   className="hover:text-amber-300 transition-colors"
                 >

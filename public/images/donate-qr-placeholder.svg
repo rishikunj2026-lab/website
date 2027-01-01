@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none" role="img" aria-label="UPI QR Code Placeholder">
+  <rect width="220" height="220" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="18" y="18" width="54" height="54" rx="8" stroke="#142C4C" stroke-width="7"/>
+  <rect x="33" y="33" width="24" height="24" rx="3" fill="#E98A08"/>
+  <rect x="148" y="18" width="54" height="54" rx="8" stroke="#142C4C" stroke-width="7"/>
+  <rect x="163" y="33" width="24" height="24" rx="3" fill="#E98A08"/>
+  <rect x="18" y="148" width="54" height="54" rx="8" stroke="#142C4C" stroke-width="7"/>
+  <rect x="33" y="163" width="24" height="24" rx="3" fill="#E98A08"/>
+
+  <rect x="88" y="24" width="14" height="14" rx="2" fill="#142C4C"/>
+  <rect x="114" y="24" width="14" height="14" rx="2" fill="#142C4C"/>
+  <rect x="88" y="48" width="14" height="14" rx="2" fill="#E98A08"/>
+  <rect x="114" y="48" width="14" height="14" rx="2" fill="#142C4C"/>
+
+  <rect x="24" y="88" width="14" height="14" rx="2" fill="#142C4C"/>
+  <rect x="48" y="88" width="14" height="14" rx="2" fill="#142C4C"/>
+  <rect x="24" y="114" width="14" height="14" rx="2" fill="#E98A08"/>
+  <rect x="48" y="114" width="14" height="14" rx="2" fill="#142C4C"/>
+
+  <rect x="86" y="86" width="48" height="48" rx="10" fill="#FFF9ED" stroke="#E98A08" stroke-width="2.5"/>
+  <text x="110" y="116" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#142C4C">UPI QR</text>
+
+  <rect x="154" y="88" width="14" height="14" rx="2" fill="#142C4C"/>
+  <rect x="180" y="88" width="14" height="14" rx="2" fill="#E98A08"/>
+  <rect x="154" y="114" width="14" height="14" rx="2" fill="#142C4C"/>
+  <rect x="180" y="114" width="14" height="14" rx="2" fill="#142C4C"/>
+
+  <rect x="88" y="154" width="14" height="14" rx="2" fill="#142C4C"/>
+  <rect x="114" y="154" width="14" height="14" rx="2" fill="#E98A08"/>
+  <rect x="148" y="148" width="22" height="22" rx="3" fill="#142C4C"/>
+  <rect x="180" y="148" width="22" height="22" rx="3" fill="#142C4C"/>
+  <rect x="88" y="180" width="14" height="14" rx="2" fill="#E98A08"/>
+  <rect x="114" y="180" width="14" height="14" rx="2" fill="#142C4C"/>
+  <rect x="148" y="180" width="54" height="16" rx="3" fill="#142C4C"/>
+</svg>

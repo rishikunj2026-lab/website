@@ -40,5 +40,18 @@ export const ORG_CONFIG = {
       hi: "पंजीकरण विवरण आधिकारिक सत्यापन के उपरांत अद्यतन किया जाएगा।",
     },
   },
+  // Replace these dummy/placeholder bank & UPI details with your official society details
+  donation: {
+    accountName: "Sevashri Shri Rishikunj Shiksha Evam Samaj Seva Samiti",
+    bankName: "Bank Name (Update Pending)",
+    branch: "Badnawar, Dist. Dhar (M.P.)",
+    accountNumber: "XXXX XXXX XXXX 0000",
+    ifsc: "XXXX0000000",
+    upiId: "rishikunj@upi",
+    qrImage: "/images/donate-qr-placeholder.svg",
+    reg12A: "12A Reg. No.: [Update Pending]",
+    reg80G: "80G Reg. No.: [Update Pending]",
+    isPlaceholder: true,
+  },
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://new-rishikunj.vercel.app",
 };

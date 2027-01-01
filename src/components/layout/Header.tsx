@@ -21,6 +21,7 @@ export function Header() {
     { href: "/environment", label: t.nav.environment },
     { href: "/gallery", label: t.nav.gallery },
     { href: "/volunteer", label: t.nav.volunteer },
+    { href: "/donate", label: t.nav.donate },
     { href: "/contact", label: t.nav.contact },
   ];
 
@@ -47,7 +48,7 @@ export function Header() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 rounded-full bg-slate-100/90 border border-slate-200/80 p-1 text-sm font-semibold"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full bg-slate-100/90 border border-slate-200/80 p-1 text-xs xl:text-sm font-semibold"
           >
             {navLinks.map((item) => {
               const active = isActive(item.href);
@@ -56,7 +57,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   prefetch={true}
-                  className={`px-4 py-2 rounded-full transition-all duration-200 ${
+                  className={`px-2.5 xl:px-3.5 py-2 rounded-full whitespace-nowrap transition-all duration-200 ${
                     active
                       ? "bg-[#142C4C] text-white shadow-[0_4px_12px_-4px_rgba(20,44,76,0.45)]"
                       : "text-[#475569] hover:text-[#142C4C] hover:bg-white/95"
