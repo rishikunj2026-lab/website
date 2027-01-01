@@ -31,8 +31,10 @@ export const ORG_CONFIG = {
   contact: {
     phone: "+91 9691458612",
     phoneHref: "tel:+919691458612",
-    email: "rishikunj2026@gmail.com",
-    emailHref: "mailto:rishikunj2026@gmail.com",
+    secondaryPhone: "+91 9109200349",
+    secondaryPhoneHref: "tel:+919109200349",
+    email: "rishikunjsevasamiti@gmail.com",
+    emailHref: "mailto:rishikunjsevasamiti@gmail.com",
     registrationNote: {
       en: "Registration details will be updated upon official verification.",
       hi: "पंजीकरण विवरण आधिकारिक सत्यापन के उपरांत अद्यतन किया जाएगा।",

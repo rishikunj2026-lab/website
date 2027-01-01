@@ -104,12 +104,20 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <a
-                  href={ORG_CONFIG.contact.phoneHref}
-                  className="hover:text-white transition-colors"
-                >
-                  {ORG_CONFIG.contact.phone}
-                </a>
+                <div className="flex flex-col gap-1">
+                  <a
+                    href={ORG_CONFIG.contact.phoneHref}
+                    className="hover:text-white transition-colors"
+                  >
+                    {ORG_CONFIG.contact.phone}
+                  </a>
+                  <a
+                    href={ORG_CONFIG.contact.secondaryPhoneHref}
+                    className="hover:text-white transition-colors"
+                  >
+                    {ORG_CONFIG.contact.secondaryPhone}
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />

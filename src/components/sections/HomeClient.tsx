@@ -246,28 +246,26 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
 
         {/* About Rishikunj & Mission/Vision */}
         <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9ED] border border-[#F5B52E]/45 text-sm sm:text-base font-extrabold text-[#C2410C]">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9ED] border border-[#F5B52E]/45 text-sm font-extrabold text-[#C2410C]">
                 <span className="w-2 h-2 rounded-full bg-[#E98A08]" />
                 {t.home.aboutHeading}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f294a] leading-snug">
+              <h2 className="text-2xl sm:text-3xl lg:text-[2rem] font-extrabold text-[#142C4C] leading-snug">
                 {t.home.aboutTitle}
               </h2>
-              <blockquote className="rounded-xl bg-[#FFF9ED] border-l-4 border-[#E98A08] px-4 py-3 text-sm sm:text-base font-bold text-[#142C4C] leading-relaxed">
+              <blockquote className="rounded-2xl bg-gradient-to-r from-[#FFF9ED] to-[#FFFDF8] border border-[#F5B52E]/35 border-l-4 border-l-[#E98A08] px-5 py-4 text-sm sm:text-base font-bold text-[#142C4C] leading-relaxed shadow-2xs">
                 {t.home.aboutQuote}
               </blockquote>
-              <p className="text-slate-600 leading-relaxed">
-                {t.home.aboutDesc1}
-              </p>
-              <p className="text-slate-600 leading-relaxed">
-                {t.home.aboutDesc2}
-              </p>
+              <div className="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                <p>{t.home.aboutDesc1}</p>
+                <p>{t.home.aboutDesc2}</p>
+              </div>
               <div className="pt-2">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f294a] hover:text-amber-700 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#142C4C] hover:bg-[#1e3f6b] text-white text-sm font-bold shadow-xs transition-colors"
                 >
                   <span>{t.common.learnMore}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -275,29 +273,64 @@ export function HomeClient({ activities, gallery }: HomeClientProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid sm:grid-cols-2 gap-5">
-              <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
-                  <Target className="w-5 h-5" />
+            <div className="lg:col-span-6 space-y-4">
+              <div className="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#E98A08] p-6 shadow-xs hover:shadow-md transition-shadow">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#C65308] flex items-center justify-center shrink-0">
+                    <Target className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-extrabold text-[#142C4C] mb-1.5">
+                      {t.home.missionTitle}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {t.home.missionText}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-[#0f294a] mb-2">
-                  {t.home.missionTitle}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {t.home.missionText}
-                </p>
               </div>
 
-              <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#0f294a] flex items-center justify-center mb-4">
-                  <Eye className="w-5 h-5" />
+              <div className="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#142C4C] p-6 shadow-xs hover:shadow-md transition-shadow">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 text-[#142C4C] flex items-center justify-center shrink-0">
+                    <Eye className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-extrabold text-[#142C4C] mb-1.5">
+                      {t.home.visionTitle}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {t.home.visionText}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-[#0f294a] mb-2">
-                  {t.home.visionTitle}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {t.home.visionText}
-                </p>
+              </div>
+
+              <div className="rounded-2xl bg-gradient-to-r from-[#142C4C] to-[#1C3D68] text-white p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 text-amber-300 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                      {lang === "hi"
+                        ? "शनिवार एवं रविवार • साप्ताहिक कक्षा"
+                        : "Every Saturday & Sunday • Weekly Session"}
+                    </div>
+                    <div className="text-sm sm:text-base font-bold text-white mt-0.5">
+                      {lang === "hi"
+                        ? "ऑनलाइन सनातनी कक्षा, वेद-उपनिषद एवं सत्संग"
+                        : "Online Sanatan Classes, Vedas & Satsang"}
+                    </div>
+                  </div>
+                </div>
+                <Link
+                  href="/volunteer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#E98A08] hover:bg-[#d17a05] text-white text-xs sm:text-sm font-bold shrink-0 transition-colors"
+                >
+                  <span>{lang === "hi" ? "जुड़ें" : "Join"}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </div>
