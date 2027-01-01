@@ -154,9 +154,13 @@ export default function RootLayout({
   return (
     <html
       lang={DEFAULT_LANGUAGE}
+      suppressHydrationWarning
       className={`${jakarta.variable} ${devanagari.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-slate-50 text-slate-900"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -4,7 +4,6 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -23,8 +22,6 @@ const LanguageContext = createContext<LanguageContextValue>({
   t: translations[DEFAULT_LANGUAGE],
 });
 
-const STORAGE_KEY = "rishikunj_lang";
-
 export function LanguageProvider({
   children,
 }: {
@@ -32,30 +29,11 @@ export function LanguageProvider({
 }) {
   const [lang, setLangState] = useState<SupportedLanguage>(DEFAULT_LANGUAGE);
 
-  useEffect(() => {
-    Promise.resolve().then(() => {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved === "en" || saved === "hi") {
-          setLangState(saved);
-          document.documentElement.lang = saved;
-        } else {
-          document.documentElement.lang = DEFAULT_LANGUAGE;
-        }
-      } catch {
-        // Ignore storage errors in restricted environments
-      }
-    });
-  }, []);
-
   const setLang = useCallback((nextLang: SupportedLanguage) => {
     setLangState(nextLang);
-    try {
-      localStorage.setItem(STORAGE_KEY, nextLang);
-    } catch {
-      // Ignore
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = nextLang;
     }
-    document.documentElement.lang = nextLang;
   }, []);
 
   const value = useMemo(
