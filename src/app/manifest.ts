@@ -12,13 +12,13 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#142C4C",
     icons: [
       {
-        src: "/icon-192x192.png",
-        sizes: "192x192",
-        type: "image/png",
+        src: "/favicon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
       },
       {
-        src: "/images/rishikunj-logo.png",
-        sizes: "1024x1024",
+        src: "/icon-192x192.png",
+        sizes: "192x192",
         type: "image/png",
       },
     ],
