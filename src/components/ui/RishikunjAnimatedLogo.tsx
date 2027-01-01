@@ -25,11 +25,11 @@ export function RishikunjAnimatedLogo({
       <div className="relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:scale-[1.02]">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 1044 360"
+          viewBox="184 12 664 316"
           fill="none"
           role="img"
           aria-label="ऋषिकुञ्ज"
-          className="w-full h-full"
+          className="w-full max-w-full h-auto block"
         >
           <defs>
             <linearGradient id={goldId} x1="0" y1="0" x2="0" y2="1">
